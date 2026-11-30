@@ -1,0 +1,92 @@
+/*
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  数据库连接页样式
+*/
+.zhang_db-panel {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.zhang_db-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zhang_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zhang_field-label {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--zhang-text-dim);
+}
+
+.zhang_input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  color: var(--zhang-text);
+  border: 1px solid var(--zhang-border);
+  border-radius: 12px;
+  background: rgba(9, 15, 30, 0.6);
+  outline: none;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.zhang_input::placeholder {
+  color: rgba(154, 168, 199, 0.55);
+}
+
+.zhang_input:focus {
+  border-color: rgba(94, 168, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(94, 168, 255, 0.14);
+}
+
+.zhang_btn {
+  margin-top: 6px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #061024;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #7fbaff, #a78bfa);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.zhang_btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px rgba(94, 168, 255, 0.9);
+}
+
+.zhang_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.zhang_result {
+  margin-top: 22px;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-radius: 12px;
+  white-space: pre-line;
+}
+
+.zhang_result-success {
+  color: #9ff0c0;
+  border: 1px solid rgba(80, 220, 150, 0.35);
+  background: rgba(40, 160, 110, 0.14);
+}
+
+.zhang_result-error {
+  color: #ffb4b4;
+  border: 1px solid rgba(255, 120, 120, 0.35);
+  background: rgba(200, 60, 60, 0.14);
+}

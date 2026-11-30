@@ -5,6 +5,7 @@
 const zhang_express = require('express');
 const zhang_healthController = require('../controllers/zhang_healthController');
 const zhang_boardgameController = require('../controllers/zhang_boardgameController');
+const zhang_dbController = require('../controllers/zhang_dbController');
 
 const zhang_router = zhang_express.Router();
 
@@ -16,5 +17,8 @@ zhang_router.get('/games', zhang_boardgameController.zhang_getList);
 
 // GET /api/games/:id 桌游详情
 zhang_router.get('/games/:id', zhang_boardgameController.zhang_getDetail);
+
+// POST /api/db/test 数据库连接测试
+zhang_router.post('/db/test', zhang_dbController.zhang_testConnection);
 
 module.exports = zhang_router;

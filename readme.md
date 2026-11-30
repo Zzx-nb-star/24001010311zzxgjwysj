@@ -19,6 +19,7 @@
 │   ├── index.html       # 首页：项目信息 + 页面导航
 │   ├── zhang_games.html        # 桌游图鉴列表页（接口驱动）
 │   ├── zhang_games_detail.html # 桌游详情页（接口驱动）
+│   ├── database.html           # 数据库连接测试页（接口驱动）
 │   ├── css/             # 样式（zhang_main.css / zhang_games.css）
 │   ├── js/              # 脚本（zhang_main.js 背景动画等）
 │   ├── fonts/           # iconfont 图标文件
@@ -54,6 +55,7 @@ Windows 下也可直接双击根目录的 `start.bat`：自动启动服务并打
 | GET | /api/health | 服务健康检查 |
 | GET | /api/games | 桌游列表 |
 | GET | /api/games/:id | 桌游详情 |
+| POST | /api/db/test | MySQL 连接测试 |
 
 ## 统一响应格式
 

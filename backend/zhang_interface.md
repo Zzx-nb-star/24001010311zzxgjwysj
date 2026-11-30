@@ -72,3 +72,34 @@
 ```
 - 响应格式（失败示例）：`{ "code": 404, "msg": "桌游不存在", "data": null }`
 - 修改时间：2026-11-30 16:01
+
+## POST /api/db/test
+- HTTP 方法：POST
+- 请求参数：JSON Body
+```json
+{ "zhang_user": "root", "zhang_password": "123456" }
+```
+- 请求示例：`POST http://localhost:9311/api/db/test`
+- 响应格式（连接成功）：
+```json
+{
+  "code": 0,
+  "msg": "数据库连接成功",
+  "data": {
+    "zhang_host": "localhost",
+    "zhang_database": "zhang_web_db",
+    "zhang_version": "8.4.x",
+    "zhang_user": "root"
+  }
+}
+```
+- 响应格式（连接失败）：
+```json
+{
+  "code": 1,
+  "msg": "用户名或密码错误，数据库拒绝访问",
+  "data": { "zhang_error_code": "ER_ACCESS_DENIED_ERROR" }
+}
+```
+- 说明：仅做连接测试，不保存用户输入的凭据；host 与库名取自 backend/.env
+- 修改时间：2026-11-30 16:18
