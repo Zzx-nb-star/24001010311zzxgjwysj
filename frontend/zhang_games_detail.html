@@ -1,0 +1,56 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  桌游详情页：根据 URL 中的 id 调用 /api/games/:id
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌游详情 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./css/zhang_main.css" />
+  <link rel="stylesheet" href="./css/zhang_games.css" />
+</head>
+<body>
+  <canvas id="zhang_bgCanvas" class="zhang_bg-canvas"></canvas>
+  <div class="zhang_glow zhang_glow-left"></div>
+  <div class="zhang_glow zhang_glow-right"></div>
+
+  <main class="zhang_page">
+    <nav class="zhang_topbar">
+      <a class="zhang_back" href="./zhang_games.html">← 返回桌游列表</a>
+      <a class="zhang_back" href="./index.html">首页</a>
+    </nav>
+
+    <p class="zhang_state" id="zhang_detailState">正在加载桌游详情…</p>
+
+    <article class="zhang_detail" id="zhangDetail" hidden>
+      <header class="zhang_detail-head">
+        <p class="zhang_badge" id="zhangDetailRegion"></p>
+        <h1 class="zhang_title zhang_detail-title" id="zhangDetailName"></h1>
+        <p class="zhang_subtitle" id="zhangDetailEn"></p>
+        <p class="zhang_detail-summary" id="zhangDetailSummary"></p>
+
+        <ul class="zhang_meta" id="zhangDetailMeta"></ul>
+      </header>
+
+      <section class="zhang_panel">
+        <h2 class="zhang_panel-title">玩法规则</h2>
+        <p class="zhang_panel-text" id="zhangDetailRules"></p>
+      </section>
+
+      <section class="zhang_panel">
+        <h2 class="zhang_panel-title">历史与趣闻</h2>
+        <p class="zhang_panel-text" id="zhangDetailHistory"></p>
+      </section>
+    </article>
+
+    <footer class="zhang_footer">
+      <p>© 2026 张梓轩 · 24001010311 · 经典桌游介绍</p>
+    </footer>
+  </main>
+
+  <script src="./js/zhang_main.js"></script>
+  <script src="./js/zhang_games_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+/*
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  桌游列表页与详情页样式（沿用 zhang_main.css 的配色与基础组件）
+*/
+.zhang_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 52px;
+  font-size: 13px;
+}
+
+.zhang_back {
+  padding: 8px 16px;
+  color: #bcd4ff;
+  text-decoration: none;
+  border: 1px solid var(--zhang-border);
+  border-radius: 999px;
+  background: rgba(16, 24, 43, 0.5);
+  transition: border-color 0.24s ease, color 0.24s ease;
+}
+
+.zhang_back:hover {
+  color: #ffffff;
+  border-color: rgba(94, 168, 255, 0.6);
+}
+
+.zhang_topbar-tip {
+  color: rgba(154, 168, 199, 0.65);
+  letter-spacing: 0.06em;
+}
+
+.zhang_header-left {
+  text-align: left;
+}
+
+.zhang_header-left .zhang_title {
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.zhang_count {
+  font-size: 12.5px;
+  color: var(--zhang-text-dim);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ========== 列表卡片 ========== */
+.zhang_game-card {
+  gap: 6px;
+}
+
+.zhang_game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zhang_tag {
+  padding: 2px 10px;
+  font-size: 11.5px;
+  color: #a9c8ff;
+  border: 1px solid rgba(94, 168, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(94, 168, 255, 0.1);
+}
+
+.zhang_game-en {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(154, 168, 199, 0.85);
+}
+
+.zhang_game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.zhang_game-meta li {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #c3d6f7;
+  border: 1px solid rgba(140, 170, 230, 0.16);
+  border-radius: 8px;
+  background: rgba(10, 16, 32, 0.55);
+}
+
+.zhang_game-more {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--zhang-accent);
+  letter-spacing: 0.08em;
+}
+
+/* ========== 状态提示 ========== */
+.zhang_state {
+  padding: 18px 20px;
+  font-size: 13.5px;
+  color: var(--zhang-text-dim);
+  border: 1px dashed rgba(140, 170, 230, 0.2);
+  border-radius: 14px;
+  background: rgba(12, 19, 36, 0.45);
+}
+
+/* ========== 详情页 ========== */
+.zhang_detail {
+  animation: zhang_fade-up 0.6s ease both;
+}
+
+.zhang_detail-head {
+  margin-bottom: 34px;
+}
+
+.zhang_detail-title {
+  margin-top: 8px;
+  font-size: clamp(32px, 5.6vw, 52px);
+}
+
+.zhang_detail-summary {
+  max-width: 760px;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #d4e1f7;
+}
+
+.zhang_detail-head .zhang_meta {
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+.zhang_panel {
+  margin-top: 22px;
+  padding: 28px 30px;
+  border: 1px solid var(--zhang-border);
+  border-radius: 18px;
+  background: var(--zhang-card-bg);
+  backdrop-filter: blur(12px);
+}
+
+.zhang_panel-title {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #cfe0ff;
+}
+
+.zhang_panel-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhang-accent), var(--zhang-accent-2));
+}
+
+.zhang_panel-text {
+  font-size: 14.5px;
+  line-height: 2;
+  color: #c6d3ea;
+  text-align: justify;
+}
+
+@media (max-width: 640px) {
+  .zhang_topbar {
+    margin-bottom: 36px;
+  }
+
+  .zhang_panel {
+    padding: 22px 20px;
+  }
+}
