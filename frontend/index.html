@@ -1,0 +1,75 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  首页：项目信息 + 全部页面导航入口
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张梓轩 · Web 项目导航站</title>
+  <link rel="stylesheet" href="./css/zhang_main.css" />
+</head>
+<body>
+  <!-- 粒子背景动画 -->
+  <canvas id="zhang_bgCanvas" class="zhang_bg-canvas"></canvas>
+  <div class="zhang_glow zhang_glow-left"></div>
+  <div class="zhang_glow zhang_glow-right"></div>
+
+  <main class="zhang_page">
+    <header class="zhang_header">
+      <p class="zhang_badge">24001010311 · 张梓轩</p>
+      <h1 class="zhang_title">Web 项目导航站</h1>
+      <p class="zhang_subtitle">原生 HTML / CSS / JavaScript · Node.js + Express · MySQL</p>
+
+      <ul class="zhang_meta">
+        <li class="zhang_meta-item">
+          <span class="zhang_meta-label">姓　名</span>
+          <strong class="zhang_meta-value">张梓轩</strong>
+        </li>
+        <li class="zhang_meta-item">
+          <span class="zhang_meta-label">学　号</span>
+          <strong class="zhang_meta-value">24001010311</strong>
+        </li>
+        <li class="zhang_meta-item">
+          <span class="zhang_meta-label">项目名称</span>
+          <strong class="zhang_meta-value">Web 项目导航站</strong>
+        </li>
+        <li class="zhang_meta-item">
+          <span class="zhang_meta-label">项目类别</span>
+          <strong class="zhang_meta-value">自选</strong>
+        </li>
+      </ul>
+    </header>
+
+    <section class="zhang_nav" aria-label="页面导航">
+      <div class="zhang_section-head">
+        <h2 class="zhang_section-title">页面导航</h2>
+        <span class="zhang_section-line"></span>
+      </div>
+
+      <div class="zhang_nav-grid">
+        <a class="zhang_card" href="./index.html">
+          <span class="zhang_card-index">01</span>
+          <h3 class="zhang_card-title">首页</h3>
+          <p class="zhang_card-desc">项目信息展示与全部页面入口</p>
+          <span class="zhang_card-tag">当前页面</span>
+        </a>
+
+        <div class="zhang_card zhang_card-empty">
+          <span class="zhang_card-index">02</span>
+          <h3 class="zhang_card-title">待新增</h3>
+          <p class="zhang_card-desc">新建 HTML 页面后在此追加超链接入口</p>
+          <span class="zhang_card-tag">规划中</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="zhang_footer">
+      <p>© 2026 张梓轩 · 24001010311 · 所有接口以 /api/ 为前缀，服务端口 9311</p>
+    </footer>
+  </main>
+
+  <script src="./js/zhang_main.js"></script>
+</body>
+</html>
