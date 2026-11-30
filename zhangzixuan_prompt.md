@@ -7,3 +7,4 @@
 | 2026-11-30 16:10 | DeepSeek-V4.1-Flash | 创建运行项目的bat文件，在根目录下，运行后跳转到前端首页，注意字符集 |
 | 2026-11-30 16:18 | DeepSeek-V4.1-Flash | 创建database.html页面，输入用户名，密码，链接数据库，数据库使用mysql，成功和错误都有提示，默认用户名root，密码123456。 |
 | 2026-11-30 16:22 | DeepSeek-V4.1-Flash | 链接数据库怎么显示错误（处理：database.html 默认密码改为 root，与本机 MySQL 实际密码一致） |
+| 2026-11-30 16:38 | DeepSeek-V4.1-Flash | 在iconfont目录选择图标并下载到frontend目录下的fonts目录（处理：登录 iconfont.cn 后新建项目 5257189，选入 10 个图标并下载至 frontend/fonts） |

@@ -9,6 +9,7 @@
   const zhang_userInput = document.getElementById('zhangDbUser');
   const zhang_passwordInput = document.getElementById('zhangDbPassword');
   const zhang_submitBtn = document.getElementById('zhangDbSubmit');
+  const zhang_submitText = document.getElementById('zhangDbSubmitText');
   const zhang_result = document.getElementById('zhangDbResult');
 
   // 展示提示信息
@@ -21,7 +22,7 @@
   // 切换按钮加载状态
   function zhang_setLoading(zhang_loading) {
     zhang_submitBtn.disabled = zhang_loading;
-    zhang_submitBtn.textContent = zhang_loading ? '连接中…' : '连接数据库';
+    zhang_submitText.textContent = zhang_loading ? '连接中…' : '连接数据库';
   }
 
   // 提交连接测试

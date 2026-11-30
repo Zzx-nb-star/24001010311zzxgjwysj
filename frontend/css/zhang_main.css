@@ -277,6 +277,17 @@ body {
   letter-spacing: 0.06em;
 }
 
+/* ========== 图标字体（frontend/fonts/iconfont.css） ========== */
+.zhang_icon {
+  font-family: "iconfont" !important;
+  font-size: inherit;
+  font-style: normal;
+  margin-right: 8px;
+  color: var(--zhang-accent);
+  vertical-align: -1px;
+  -webkit-font-smoothing: antialiased;
+}
+
 /* ========== 响应式 ========== */
 @media (max-width: 640px) {
   .zhang_page {
