@@ -45,6 +45,8 @@ npm start
 
 浏览器访问：<http://localhost:9311>
 
+Windows 下也可直接双击根目录的 `start.bat`：自动启动服务并打开前端首页（文件以 GBK + CRLF 保存，避免控制台中文乱码）。
+
 ## 接口一览
 
 | 方法 | 路径 | 说明 |
