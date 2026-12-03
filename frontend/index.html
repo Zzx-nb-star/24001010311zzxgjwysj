@@ -1,90 +1,161 @@
 <!--
-  姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  首页：项目信息 + 全部页面导航入口
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  站点首页：Banner 轮播 + 数据概览 + 分类 Tab + 热门推荐（保留粒子背景）
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>张梓轩 · 经典桌游介绍</title>
+  <title>经典桌游介绍 · 首页</title>
   <link rel="stylesheet" href="./css/zhang_main.css" />
   <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_home.css" />
 </head>
-<body>
-  <!-- 粒子背景动画 -->
+<body data-zhang-page="index">
   <canvas id="zhang_bgCanvas" class="zhang_bg-canvas"></canvas>
   <div class="zhang_glow zhang_glow-left"></div>
   <div class="zhang_glow zhang_glow-right"></div>
 
-  <main class="zhang_page">
-    <header class="zhang_header">
-      <p class="zhang_badge">24001010311 · 张梓轩</p>
-      <h1 class="zhang_title">经典桌游介绍</h1>
-      <p class="zhang_subtitle">原生 HTML / CSS / JavaScript · Node.js + Express · MySQL</p>
+  <!-- 全站顶部导航 -->
+  <header class="zhang_site-nav" id="zhangSiteNav">
+    <div class="zhang_nav-inner">
+      <a class="zhang_nav-logo" href="./index.html">
+        <span class="zhang_nav-logo-icon"><i class="zhang_icon icon-zhuoyou"></i></span>
+        <span class="zhang_nav-logo-text">经典桌游<em>CLASSIC BOARD</em></span>
+      </a>
+      <nav class="zhang_nav-menu" aria-label="主导航">
+        <a href="./index.html" data-zhang-nav="index">首页</a>
+        <a href="./zhang_games.html" data-zhang-nav="games">桌游图鉴</a>
+        <a href="./zhang_search.html" data-zhang-nav="search">搜索</a>
+        <a href="./zhang_about.html" data-zhang-nav="about">关于</a>
+        <a href="./zhang_profile.html" data-zhang-nav="profile">我的</a>
+        <a class="zhang_nav-admin" href="http://localhost:9311/zhang_admin_index.html">管理端</a>
+      </nav>
+      <div class="zhang_nav-auth" id="zhangNavAuth"></div>
+    </div>
+  </header>
 
-      <ul class="zhang_meta">
-        <li class="zhang_meta-item">
-          <span class="zhang_meta-label">姓　名</span>
-          <strong class="zhang_meta-value">张梓轩</strong>
-        </li>
-        <li class="zhang_meta-item">
-          <span class="zhang_meta-label">学　号</span>
-          <strong class="zhang_meta-value">24001010311</strong>
-        </li>
-        <li class="zhang_meta-item">
-          <span class="zhang_meta-label">项目名称</span>
-          <strong class="zhang_meta-value">经典桌游介绍</strong>
-        </li>
-        <li class="zhang_meta-item">
-          <span class="zhang_meta-label">项目类别</span>
-          <strong class="zhang_meta-value">模仿</strong>
-        </li>
-      </ul>
-    </header>
+  <main class="zhang_site-main">
+    <!-- Banner 轮播 -->
+    <section class="zhang_home-hero" id="zhangHomeHero" aria-label="首屏轮播">
+      <div class="zhang_hero-slide zhang_hero-slide--1 zhang_is-active"></div>
+      <div class="zhang_hero-slide zhang_hero-slide--2"></div>
+      <div class="zhang_hero-slide zhang_hero-slide--3"></div>
 
-    <section class="zhang_nav" aria-label="页面导航">
-      <div class="zhang_section-head">
-        <h2 class="zhang_section-title">页面导航</h2>
-        <span class="zhang_section-line"></span>
+      <div class="zhang_hero-content">
+        <span class="zhang_hero-kicker"><i class="zhang_icon icon-zhuoyou"></i>课程项目 · 项目类别：模仿</span>
+        <h1 class="zhang_hero-title">经典桌游，一局入魂</h1>
+        <p class="zhang_hero-desc">
+          从楚河汉界的中国象棋，到落子无声的围棋；从推理博弈的狼人杀，到牌桌上的一局 UNO。
+          这里收录八款中外经典桌游的规则、历史与玩法数据，帮你找到下一场对局的答案。
+        </p>
+        <div class="zhang_hero-actions">
+          <a class="zhang_btn zhang_btn-primary" href="./zhang_games.html">
+            <i class="zhang_icon icon-qipan"></i>浏览桌游图鉴
+          </a>
+          <a class="zhang_btn" href="http://localhost:9311/zhang_admin_index.html">
+            <i class="zhang_icon icon-shujuku"></i>管理端首页
+          </a>
+        </div>
+        <p class="zhang_hero-meta">张梓轩 · 24001010311 · 原生 HTML / CSS / JavaScript</p>
       </div>
 
-      <div class="zhang_nav-grid">
-        <a class="zhang_card" href="./index.html">
-          <span class="zhang_card-index">01</span>
-          <h3 class="zhang_card-title">首页</h3>
-          <p class="zhang_card-desc">项目信息展示与全部页面入口</p>
-          <span class="zhang_card-tag">当前页面</span>
-        </a>
+      <button class="zhang_hero-arrow zhang_hero-arrow--prev" id="zhangHeroPrev" type="button" aria-label="上一张">‹</button>
+      <button class="zhang_hero-arrow zhang_hero-arrow--next" id="zhangHeroNext" type="button" aria-label="下一张">›</button>
+      <div class="zhang_hero-dots" id="zhangHeroDots">
+        <button class="zhang_hero-dot zhang_is-active" type="button" data-zhang-slide="0" aria-label="第 1 张"></button>
+        <button class="zhang_hero-dot" type="button" data-zhang-slide="1" aria-label="第 2 张"></button>
+        <button class="zhang_hero-dot" type="button" data-zhang-slide="2" aria-label="第 3 张"></button>
+      </div>
+      <span class="zhang_hero-counter" id="zhangHeroCounter">01 / 03</span>
+    </section>
 
-        <a class="zhang_card" href="./zhang_games.html">
-          <span class="zhang_card-index">02</span>
-          <h3 class="zhang_card-title"><i class="zhang_icon icon-qipan"></i>经典桌游图鉴</h3>
-          <p class="zhang_card-desc">八款中外经典桌游的规则与历史介绍</p>
-          <span class="zhang_card-tag">列表页</span>
-        </a>
-
-        <a class="zhang_card" href="./database.html">
-          <span class="zhang_card-index">03</span>
-          <h3 class="zhang_card-title"><i class="zhang_icon icon-shujuku"></i>数据库连接</h3>
-          <p class="zhang_card-desc">输入用户名与密码，测试 MySQL 连接是否成功</p>
-          <span class="zhang_card-tag">功能页</span>
-        </a>
-
-        <div class="zhang_card zhang_card-empty">
-          <span class="zhang_card-index">04</span>
-          <h3 class="zhang_card-title">待新增</h3>
-          <p class="zhang_card-desc">新建 HTML 页面后在此追加超链接入口</p>
-          <span class="zhang_card-tag">规划中</span>
-        </div>
+    <!-- 站点数据概览 -->
+    <section class="zhang_stats" aria-label="站点数据概览">
+      <div class="zhang_stat">
+        <div class="zhang_stat-value" id="zhangStatGames">--</div>
+        <div class="zhang_stat-label">桌游总数</div>
+      </div>
+      <div class="zhang_stat">
+        <div class="zhang_stat-value" id="zhangStatCategories">--</div>
+        <div class="zhang_stat-label">玩法分类数</div>
+      </div>
+      <div class="zhang_stat">
+        <div class="zhang_stat-value" id="zhangStatRegions">--</div>
+        <div class="zhang_stat-label">流派数</div>
+      </div>
+      <div class="zhang_stat">
+        <div class="zhang_stat-value" id="zhangStatViews">--</div>
+        <div class="zhang_stat-label">总浏览量</div>
       </div>
     </section>
 
-    <footer class="zhang_footer">
-      <p>© 2026 张梓轩 · 24001010311 · 所有接口以 /api/ 为前缀，服务端口 9311</p>
-    </footer>
+    <!-- 分类 Tab + 热门推荐 -->
+    <section class="zhang_home-section" aria-label="热门推荐">
+      <div class="zhang_section-head">
+        <div>
+          <span class="zhang_section-kicker">FEATURED BOARD GAMES</span>
+          <h2 class="zhang_section-title" id="zhangHomeSectionTitle">热门推荐</h2>
+        </div>
+        <span class="zhang_section-line"></span>
+        <span class="zhang_section-extra"><a href="./zhang_games.html">查看全部图鉴 →</a></span>
+      </div>
+
+      <div class="zhang_tabs" id="zhangCategoryTabs" aria-label="分类切换">
+        <button class="zhang_tab zhang_is-active" type="button" data-zhang-category="0">
+          全部<span class="zhang_tab-count" id="zhangTabAllCount">--</span>
+        </button>
+      </div>
+
+      <div class="zhang_game-grid" id="zhangHomeGrid"></div>
+      <p class="zhang_state" id="zhangHomeState" hidden>正在加载桌游数据…</p>
+    </section>
   </main>
 
+  <!-- 全站页脚 -->
+  <footer class="zhang_site-footer">
+    <div class="zhang_footer-grid">
+      <div class="zhang_footer-brand">
+        <div class="zhang_footer-brand-name"><i class="zhang_icon icon-zhuoyou"></i>经典桌游介绍</div>
+        <p class="zhang_footer-brand-desc">
+          以原生 Web 技术搭建的经典桌游介绍站点，聚合八款中外桌游的玩法规则、历史渊源与站点数据。
+        </p>
+        <p class="zhang_footer-brand-meta">张梓轩 · 24001010311 · 项目类别：模仿 · 端口 9311</p>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>站点地图</h4>
+        <a href="./index.html">首页</a>
+        <a href="./zhang_games.html">桌游图鉴</a>
+        <a href="./zhang_games_detail.html?id=1">桌游详情</a>
+        <a href="./zhang_search.html">搜索</a>
+        <a href="./zhang_about.html">关于</a>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>用户中心</h4>
+        <a href="./zhang_login.html">登录</a>
+        <a href="./zhang_register.html">注册</a>
+        <a href="./zhang_profile.html">个人中心</a>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>后台管理</h4>
+        <a href="./zhang_admin_login.html">管理登录</a>
+        <a href="./zhang_admin_index.html">后台首页</a>
+        <a href="./zhang_admin_boardgame.html">桌游管理</a>
+        <a href="./zhang_admin_category.html">分类管理</a>
+        <a href="./zhang_admin_user.html">用户管理</a>
+      </div>
+    </div>
+    <div class="zhang_footer-bottom">
+      © 2026 张梓轩 · 24001010311 · 经典桌游介绍 · 课程项目（模仿） · 所有接口以 /api/ 为前缀
+    </div>
+  </footer>
+
   <script src="./js/zhang_main.js"></script>
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_auth.js"></script>
+  <script src="./js/zhang_home.js"></script>
+  <script src="./js/zhang_ai.js"></script>
 </body>
 </html>

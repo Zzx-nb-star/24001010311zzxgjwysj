@@ -1,0 +1,125 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  后台用户管理：列表 / 搜索 / 分页 / 编辑昵称与角色 / 重置密码 / 删除用户
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_admin.css" />
+</head>
+<body class="zhang_admin-body" data-zhang-admin-page="user">
+  <aside class="zhang_admin-sidebar">
+    <a class="zhang_admin-logo" href="./zhang_admin_index.html">
+      <span class="zhang_admin-logo-icon"><i class="zhang_icon icon-shujuku"></i></span>
+      <span class="zhang_admin-logo-text">经典桌游<em>ADMIN CONSOLE</em></span>
+    </a>
+    <nav class="zhang_admin-nav" aria-label="管理端导航">
+      <a href="./zhang_admin_index.html" data-zhang-admin-nav="index"><span class="zhang_admin-nav-ico">▦</span>仪表盘</a>
+      <a href="./zhang_admin_boardgame.html" data-zhang-admin-nav="boardgame"><span class="zhang_admin-nav-ico">♟</span>桌游管理</a>
+      <a href="./zhang_admin_category.html" data-zhang-admin-nav="category"><span class="zhang_admin-nav-ico">▤</span>分类管理</a>
+      <a href="./zhang_admin_user.html" data-zhang-admin-nav="user"><span class="zhang_admin-nav-ico">◉</span>用户管理</a>
+    </nav>
+    <div class="zhang_admin-sidebar-foot">
+      <a class="zhang_admin-back" href="./index.html">← 返回前台首页</a>
+      <p>张梓轩 · 24001010311</p>
+    </div>
+  </aside>
+
+  <div class="zhang_admin-shell">
+    <header class="zhang_admin-topbar">
+      <div>
+        <h1>用户管理</h1>
+        <p>维护玩家昵称、账号角色与登录密码</p>
+      </div>
+      <div class="zhang_admin-topbar-user">
+        <span class="zhang_admin-avatar" id="zhangAdminAvatar">管</span>
+        <div class="zhang_admin-user-meta">
+          <strong id="zhangAdminUserName">管理员</strong>
+          <span id="zhangAdminUserAccount">@admin</span>
+        </div>
+        <button class="zhang_btn zhang_btn-sm zhang_btn-ghost" type="button" id="zhangAdminLogout">退出登录</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin-main">
+      <section class="zhang_admin-panel">
+        <div class="zhang_admin-toolbar">
+          <form class="zhang_admin-search" id="zhangAdminUserSearchForm">
+            <input class="zhang_input" id="zhangAdminUserKeyword" type="text" placeholder="搜索用户名 / 昵称" autocomplete="off" />
+            <button class="zhang_btn zhang_btn-primary zhang_btn-sm" type="submit">搜索</button>
+            <button class="zhang_btn zhang_btn-ghost zhang_btn-sm" type="button" id="zhangAdminUserReset">重置</button>
+          </form>
+        </div>
+
+        <p class="zhang_admin-table-hint" id="zhangAdminUserCount">共 <em>--</em> 个用户</p>
+
+        <div class="zhang_admin-table-wrap">
+          <table class="zhang_admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>角色</th>
+                <th>简介</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangAdminUserTable"></tbody>
+          </table>
+        </div>
+
+        <p class="zhang_state" id="zhangAdminUserState" hidden>正在加载用户列表…</p>
+        <div class="zhang_pager" id="zhangAdminUserPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 编辑用户弹窗 -->
+  <div class="zhang_admin-modal" id="zhangAdminUserModal" hidden>
+    <div class="zhang_admin-modal-mask" data-zhang-admin-close="user"></div>
+    <div class="zhang_admin-modal-card zhang_admin-modal-card--sm" role="dialog" aria-modal="true" aria-labelledby="zhangAdminUserModalTitle">
+      <div class="zhang_admin-modal-head">
+        <h2 id="zhangAdminUserModalTitle">编辑用户</h2>
+        <button class="zhang_admin-modal-close" type="button" data-zhang-admin-close="user" aria-label="关闭">×</button>
+      </div>
+
+      <form class="zhang_admin-form-grid" id="zhangAdminUserForm" novalidate>
+        <input type="hidden" id="zhangAdminUserId" value="" />
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminUserNickname">昵称 *</label>
+          <input class="zhang_input" id="zhangAdminUserNickname" type="text" maxlength="30" placeholder="请输入昵称" />
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminUserRole">角色 *</label>
+          <select class="zhang_select" id="zhangAdminUserRole">
+            <option value="user">user（普通用户）</option>
+            <option value="admin">admin（管理员）</option>
+          </select>
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminUserPassword">新密码</label>
+          <input class="zhang_input" id="zhangAdminUserPassword" type="password" maxlength="50" autocomplete="new-password" placeholder="留空表示不修改，至少 6 位" />
+        </div>
+
+        <p class="zhang_admin-form-error zhang_admin-span-2" id="zhangAdminUserFormError" role="alert"></p>
+
+        <div class="zhang_admin-form-actions zhang_admin-span-2">
+          <button class="zhang_btn zhang_btn-ghost" type="button" data-zhang-admin-close="user">取消</button>
+          <button class="zhang_btn zhang_btn-primary" id="zhangAdminUserSubmit" type="submit">保存用户</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_admin_common.js"></script>
+  <script src="./js/zhang_admin_user.js"></script>
+</body>
+</html>

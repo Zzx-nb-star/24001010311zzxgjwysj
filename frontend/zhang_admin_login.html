@@ -1,0 +1,64 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  管理端登录页：仅管理员可进入，登录成功跳转后台首页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理端登录 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_admin.css" />
+</head>
+<body class="zhang_admin-body zhang_admin-login-body">
+  <div class="zhang_admin-login-glow zhang_admin-login-glow--left"></div>
+  <div class="zhang_admin-login-glow zhang_admin-login-glow--right"></div>
+
+  <main class="zhang_admin-login-wrap">
+    <section class="zhang_admin-login-brand">
+      <a class="zhang_admin-logo" href="./index.html">
+        <span class="zhang_admin-logo-icon"><i class="zhang_icon icon-shujuku"></i></span>
+        <span class="zhang_admin-logo-text">经典桌游<em>ADMIN CONSOLE</em></span>
+      </a>
+      <h2>桌游站点的<br />内容管理中枢</h2>
+      <p>在这里维护桌游图鉴、玩法分类与用户账号，所有操作都会实时同步到前台站点。</p>
+      <ul>
+        <li>桌游管理：新增、编辑、删除桌游资料与封面。</li>
+        <li>分类管理：维护玩法分类与前台展示顺序。</li>
+        <li>用户管理：调整昵称、角色与登录密码。</li>
+        <li>仪表盘：查看桌游、用户、评论与收藏统计。</li>
+      </ul>
+    </section>
+
+    <section class="zhang_admin-login-card">
+      <h1>管理端登录</h1>
+      <p>请输入管理员账号与密码，普通用户账号无法进入后台。</p>
+
+      <form class="zhang_admin-login-form" id="zhangAdminLoginForm" novalidate>
+        <div class="zhang_field">
+          <label for="zhangAdminLoginUsername">管理员账号</label>
+          <input class="zhang_input" id="zhangAdminLoginUsername" type="text" maxlength="20" autocomplete="username" placeholder="请输入管理员用户名" />
+        </div>
+        <div class="zhang_field">
+          <label for="zhangAdminLoginPassword">密码</label>
+          <input class="zhang_input" id="zhangAdminLoginPassword" type="password" maxlength="50" autocomplete="current-password" placeholder="请输入管理员密码" />
+        </div>
+        <p class="zhang_form-error zhang_admin-form-error" id="zhangAdminLoginError" role="alert"></p>
+        <button class="zhang_btn zhang_btn-primary zhang_admin-login-submit" id="zhangAdminLoginSubmit" type="submit">进入管理端</button>
+      </form>
+
+      <div class="zhang_admin-login-foot">
+        <a href="./zhang_login.html">使用普通用户登录</a>
+        <a href="./index.html">← 返回前台首页</a>
+      </div>
+      <p class="zhang_admin-seed">种子管理员：<code>admin</code> / <code>admin123</code></p>
+    </section>
+  </main>
+
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_admin_common.js"></script>
+  <script src="./js/zhang_admin_login.js"></script>
+</body>
+</html>

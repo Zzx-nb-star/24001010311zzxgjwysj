@@ -1,92 +1,279 @@
 /**
- * 姓名：张梓轩 | 学号：24001010311 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
- * 桌游图鉴：请求 /api/games 渲染列表，服务器数据与错误输出到控制台
+ * 姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 桌游图鉴列表：关键字 / 分类 / 流派 / 难度 / 排序筛选 + 分页（每页 8 条）
  */
 (function () {
   'use strict';
 
-  const zhang_grid = document.getElementById('zhang_gamesGrid');
-  const zhang_state = document.getElementById('zhang_gamesState');
-  const zhang_count = document.getElementById('zhang_gamesCount');
+  var zhang_common = window.zhang_common;
+  var zhang_pageSize = 8;
+  var zhang_state = {
+    keyword: '',
+    categoryId: 0,
+    region: '',
+    difficulty: '',
+    sort: 'default',
+    page: 1,
+    total: 0,
+    loading: false
+  };
+
+  var zhang_dom = {};
+
+  function zhang_getDom() {
+    zhang_dom.grid = document.getElementById('zhangGamesGrid');
+    zhang_dom.state = document.getElementById('zhangGamesState');
+    zhang_dom.count = document.getElementById('zhangGamesCount');
+    zhang_dom.pager = document.getElementById('zhangGamesPager');
+    zhang_dom.form = document.getElementById('zhangFilterForm');
+    zhang_dom.keyword = document.getElementById('zhangFilterKeyword');
+    zhang_dom.category = document.getElementById('zhangFilterCategory');
+    zhang_dom.region = document.getElementById('zhangFilterRegion');
+    zhang_dom.difficulty = document.getElementById('zhangFilterDifficulty');
+    zhang_dom.sort = document.getElementById('zhangFilterSort');
+    zhang_dom.reset = document.getElementById('zhangFilterReset');
+  }
 
   // 生成单个桌游卡片
-  function zhang_createCard(zhang_game, zhang_index) {
-    const zhang_link = document.createElement('a');
-    zhang_link.className = 'zhang_card zhang_game-card';
-    zhang_link.href = './zhang_games_detail.html?id=' + zhang_game.zhang_id;
+  function zhang_createTile(zhang_game) {
+    var zhang_link = document.createElement('a');
+    zhang_link.className = 'zhang_game-tile';
+    zhang_link.href = './zhang_games_detail.html?id=' + encodeURIComponent(zhang_game.zhang_id);
+    zhang_link.innerHTML =
+      '<div class="zhang_game-tile-cover">' +
+      '<img src="' + zhang_common.zhang_escapeHtml(zhang_common.zhang_coverUrl(zhang_game)) + '" alt="' +
+      zhang_common.zhang_escapeHtml(zhang_game.zhang_name) + '" loading="lazy" />' +
+      '<span class="zhang_game-tile-badge">' +
+      zhang_common.zhang_escapeHtml(zhang_game.zhang_category_name || zhang_game.zhang_region || '桌游') +
+      '</span>' +
+      '<span class="zhang_game-tile-views">浏览 ' + zhang_common.zhang_formatCount(zhang_game.zhang_views) + '</span>' +
+      '</div>' +
+      '<div class="zhang_game-tile-body">' +
+      '<h3 class="zhang_game-tile-name">' + zhang_common.zhang_escapeHtml(zhang_game.zhang_name) + '</h3>' +
+      '<p class="zhang_game-tile-en">' + zhang_common.zhang_escapeHtml(zhang_game.zhang_en_name || '') + '</p>' +
+      '<p class="zhang_game-tile-summary">' + zhang_common.zhang_escapeHtml(zhang_game.zhang_summary || '') + '</p>' +
+      '<ul class="zhang_game-tile-meta">' +
+      '<li>' + zhang_common.zhang_escapeHtml(zhang_game.zhang_players || '') + '</li>' +
+      '<li>' + zhang_common.zhang_escapeHtml(zhang_game.zhang_duration || '') + '</li>' +
+      '<li>难度 ' + zhang_common.zhang_escapeHtml(zhang_game.zhang_difficulty || '') + '</li>' +
+      '</ul>' +
+      '<div class="zhang_game-tile-foot">' +
+      '<span>收藏 ' + zhang_common.zhang_formatCount(zhang_game.zhang_favorite_count) + '</span>' +
+      '<span class="zhang_game-tile-more">查看详情 →</span>' +
+      '</div>' +
+      '</div>';
 
-    const zhang_head = document.createElement('div');
-    zhang_head.className = 'zhang_game-head';
-
-    const zhang_indexEl = document.createElement('span');
-    zhang_indexEl.className = 'zhang_card-index';
-    zhang_indexEl.textContent = String(zhang_index).padStart(2, '0');
-
-    const zhang_regionEl = document.createElement('span');
-    zhang_regionEl.className = 'zhang_tag';
-    zhang_regionEl.textContent = zhang_game.zhang_region;
-
-    zhang_head.appendChild(zhang_indexEl);
-    zhang_head.appendChild(zhang_regionEl);
-
-    const zhang_nameEl = document.createElement('h3');
-    zhang_nameEl.className = 'zhang_card-title';
-    zhang_nameEl.textContent = zhang_game.zhang_name;
-
-    const zhang_enEl = document.createElement('p');
-    zhang_enEl.className = 'zhang_game-en';
-    zhang_enEl.textContent = zhang_game.zhang_en_name;
-
-    const zhang_descEl = document.createElement('p');
-    zhang_descEl.className = 'zhang_card-desc';
-    zhang_descEl.textContent = zhang_game.zhang_summary;
-
-    const zhang_metaEl = document.createElement('ul');
-    zhang_metaEl.className = 'zhang_game-meta';
-    [zhang_game.zhang_players, zhang_game.zhang_duration, '难度 ' + zhang_game.zhang_difficulty].forEach((zhang_text) => {
-      const zhang_item = document.createElement('li');
-      zhang_item.textContent = zhang_text;
-      zhang_metaEl.appendChild(zhang_item);
-    });
-
-    const zhang_moreEl = document.createElement('span');
-    zhang_moreEl.className = 'zhang_game-more';
-    zhang_moreEl.textContent = '查看详情 →';
-
-    zhang_link.appendChild(zhang_head);
-    zhang_link.appendChild(zhang_nameEl);
-    zhang_link.appendChild(zhang_enEl);
-    zhang_link.appendChild(zhang_descEl);
-    zhang_link.appendChild(zhang_metaEl);
-    zhang_link.appendChild(zhang_moreEl);
-
+    var zhang_img = zhang_link.querySelector('img');
+    if (zhang_img) {
+      zhang_img.addEventListener('error', function () {
+        zhang_img.src = 'images/zhang_hero_boardgame.jpg';
+      }, { once: true });
+    }
     return zhang_link;
+  }
+
+  // 骨架屏
+  function zhang_showSkeleton() {
+    zhang_dom.grid.innerHTML = '';
+    for (var zhang_i = 0; zhang_i < zhang_pageSize; zhang_i++) {
+      var zhang_item = document.createElement('div');
+      zhang_item.className = 'zhang_skeleton-card';
+      zhang_item.innerHTML = '<div class="zhang_skeleton"></div>';
+      zhang_dom.grid.appendChild(zhang_item);
+    }
+    zhang_dom.pager.innerHTML = '';
+    if (zhang_dom.state) zhang_dom.state.hidden = true;
+  }
+
+  function zhang_showState(zhang_text) {
+    if (!zhang_dom.state) return;
+    zhang_dom.state.textContent = zhang_text;
+    zhang_dom.state.hidden = false;
+  }
+
+  // 拼接查询参数
+  function zhang_buildQuery() {
+    var zhang_params = [];
+    if (zhang_state.keyword) zhang_params.push('keyword=' + encodeURIComponent(zhang_state.keyword));
+    if (zhang_state.categoryId) zhang_params.push('categoryId=' + encodeURIComponent(zhang_state.categoryId));
+    if (zhang_state.region) zhang_params.push('region=' + encodeURIComponent(zhang_state.region));
+    if (zhang_state.difficulty) zhang_params.push('difficulty=' + encodeURIComponent(zhang_state.difficulty));
+    if (zhang_state.sort) zhang_params.push('sort=' + encodeURIComponent(zhang_state.sort));
+    zhang_params.push('page=' + zhang_state.page);
+    zhang_params.push('pageSize=' + zhang_pageSize);
+    return '/api/games?' + zhang_params.join('&');
+  }
+
+  // 渲染分页
+  function zhang_renderPager(zhang_total, zhang_page) {
+    var zhang_pages = Math.max(1, Math.ceil(zhang_total / zhang_pageSize));
+    zhang_dom.pager.innerHTML = '';
+    if (zhang_total <= 0) return;
+
+    var zhang_info = document.createElement('span');
+    zhang_info.className = 'zhang_pager-info';
+    zhang_info.textContent = '共 ' + zhang_total + ' 款 · 第 ' + zhang_page + ' / ' + zhang_pages + ' 页';
+    zhang_dom.pager.appendChild(zhang_info);
+
+    function zhang_addBtn(zhang_text, zhang_targetPage, zhang_disabled, zhang_active) {
+      var zhang_btn = document.createElement('button');
+      zhang_btn.type = 'button';
+      zhang_btn.className = 'zhang_pager-btn' + (zhang_active ? ' zhang_is-active' : '');
+      zhang_btn.textContent = zhang_text;
+      if (zhang_disabled) {
+        zhang_btn.disabled = true;
+      } else {
+        zhang_btn.setAttribute('data-zhang-page', zhang_targetPage);
+      }
+      zhang_dom.pager.appendChild(zhang_btn);
+    }
+
+    zhang_addBtn('上一页', zhang_page - 1, zhang_page <= 1, false);
+
+    var zhang_start = Math.max(1, zhang_page - 2);
+    var zhang_end = Math.min(zhang_pages, zhang_start + 4);
+    zhang_start = Math.max(1, zhang_end - 4);
+
+    if (zhang_start > 1) {
+      zhang_addBtn('1', 1, false, zhang_page === 1);
+      if (zhang_start > 2) {
+        var zhang_dots = document.createElement('span');
+        zhang_dots.className = 'zhang_pager-ellipsis';
+        zhang_dots.textContent = '…';
+        zhang_dom.pager.appendChild(zhang_dots);
+      }
+    }
+
+    for (var zhang_i = zhang_start; zhang_i <= zhang_end; zhang_i++) {
+      zhang_addBtn(String(zhang_i), zhang_i, false, zhang_i === zhang_page);
+    }
+
+    if (zhang_end < zhang_pages) {
+      if (zhang_end < zhang_pages - 1) {
+        var zhang_dots2 = document.createElement('span');
+        zhang_dots2.className = 'zhang_pager-ellipsis';
+        zhang_dots2.textContent = '…';
+        zhang_dom.pager.appendChild(zhang_dots2);
+      }
+      zhang_addBtn(String(zhang_pages), zhang_pages, false, zhang_page === zhang_pages);
+    }
+
+    zhang_addBtn('下一页', zhang_page + 1, zhang_page >= zhang_pages, false);
+  }
+
+  // 渲染空状态
+  function zhang_renderEmpty() {
+    zhang_dom.grid.innerHTML =
+      '<div class="zhang_empty" style="grid-column:1 / -1">' +
+      '<span class="zhang_empty-icon"><i class="zhang_icon icon-qipan"></i></span>' +
+      '<p class="zhang_empty-title">没有找到符合条件的桌游</p>' +
+      '<p>试试减少筛选条件，或清空关键字后重新搜索。</p>' +
+      '</div>';
+    if (zhang_dom.state) zhang_dom.state.hidden = true;
   }
 
   // 加载桌游列表
   async function zhang_loadGames() {
-    try {
-      const zhang_response = await fetch('/api/games');
-      const zhang_json = await zhang_response.json();
-      console.log('[zhang] GET /api/games 返回数据：', zhang_json);
+    if (zhang_state.loading) return;
+    zhang_state.loading = true;
+    zhang_showSkeleton();
 
-      if (zhang_json.code !== 0) {
-        throw new Error(zhang_json.msg || '接口返回失败');
+    try {
+      var zhang_url = zhang_buildQuery();
+      console.log('[zhang][games] 请求：' + zhang_url);
+      var zhang_data = await zhang_common.zhang_request(zhang_url);
+      var zhang_list = (zhang_data && zhang_data.list) || [];
+      var zhang_total = zhang_data && typeof zhang_data.total === 'number' ? zhang_data.total : zhang_list.length;
+
+      zhang_state.total = zhang_total;
+      zhang_dom.grid.innerHTML = '';
+
+      if (!zhang_list.length) {
+        zhang_renderEmpty();
+      } else {
+        zhang_list.forEach(function (zhang_game) {
+          zhang_dom.grid.appendChild(zhang_createTile(zhang_game));
+        });
+        if (zhang_dom.state) zhang_dom.state.hidden = true;
       }
 
-      const zhang_list = zhang_json.data || [];
-      zhang_grid.innerHTML = '';
-      zhang_list.forEach((zhang_game, zhang_i) => {
-        zhang_grid.appendChild(zhang_createCard(zhang_game, zhang_i + 1));
-      });
-
-      zhang_count.textContent = zhang_list.length + ' 款';
-      zhang_state.hidden = true;
+      if (zhang_dom.count) {
+        zhang_dom.count.textContent = '共 ' + zhang_total + ' 款';
+      }
+      zhang_renderPager(zhang_total, zhang_state.page);
     } catch (zhang_err) {
-      console.error('[zhang] 加载桌游列表失败：', zhang_err);
-      zhang_state.textContent = '加载失败：' + zhang_err.message;
+      console.error('[zhang][games] 加载桌游列表失败：', zhang_err);
+      zhang_dom.grid.innerHTML = '';
+      zhang_showState('加载失败：' + zhang_err.message);
+      if (zhang_dom.count) zhang_dom.count.textContent = '共 -- 款';
+    } finally {
+      zhang_state.loading = false;
     }
   }
 
-  zhang_loadGames();
+  // 绑定筛选表单
+  function zhang_bindFilters() {
+    zhang_dom.form.addEventListener('submit', function (zhang_event) {
+      zhang_event.preventDefault();
+      zhang_state.keyword = zhang_dom.keyword.value.trim();
+      zhang_state.categoryId = Number(zhang_dom.category.value) || 0;
+      zhang_state.region = zhang_dom.region.value;
+      zhang_state.difficulty = zhang_dom.difficulty.value;
+      zhang_state.sort = zhang_dom.sort.value || 'default';
+      zhang_state.page = 1;
+      console.log('[zhang][games] 筛选条件：', zhang_state);
+      zhang_loadGames();
+    });
+
+    zhang_dom.reset.addEventListener('click', function () {
+      zhang_dom.keyword.value = '';
+      zhang_dom.category.value = '0';
+      zhang_dom.region.value = '';
+      zhang_dom.difficulty.value = '';
+      zhang_dom.sort.value = 'default';
+      zhang_state.keyword = '';
+      zhang_state.categoryId = 0;
+      zhang_state.region = '';
+      zhang_state.difficulty = '';
+      zhang_state.sort = 'default';
+      zhang_state.page = 1;
+      zhang_loadGames();
+    });
+
+    zhang_dom.pager.addEventListener('click', function (zhang_event) {
+      var zhang_btn = zhang_event.target.closest('[data-zhang-page]');
+      if (!zhang_btn) return;
+      var zhang_targetPage = Number(zhang_btn.getAttribute('data-zhang-page'));
+      if (!zhang_targetPage || zhang_targetPage === zhang_state.page) return;
+      zhang_state.page = zhang_targetPage;
+      zhang_loadGames();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    });
+  }
+
+  // 加载分类下拉
+  async function zhang_loadCategories() {
+    try {
+      var zhang_list = await zhang_common.zhang_request('/api/categories');
+      (zhang_list || []).forEach(function (zhang_category) {
+        var zhang_option = document.createElement('option');
+        zhang_option.value = zhang_category.zhang_id;
+        zhang_option.textContent = zhang_category.zhang_name + '（' + (zhang_category.zhang_game_count || 0) + '）';
+        zhang_dom.category.appendChild(zhang_option);
+      });
+    } catch (zhang_err) {
+      console.error('[zhang][games] 加载分类失败：', zhang_err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!zhang_common) {
+      console.error('[zhang][games] zhang_common 未加载');
+      return;
+    }
+    zhang_getDom();
+    zhang_bindFilters();
+    zhang_loadCategories();
+    zhang_loadGames();
+  });
 })();

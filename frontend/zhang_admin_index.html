@@ -1,0 +1,120 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  后台管理首页：统计卡片、ECharts 流派 / 难度图表、最近桌游列表
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台仪表盘 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_admin.css" />
+</head>
+<body class="zhang_admin-body" data-zhang-admin-page="index">
+  <aside class="zhang_admin-sidebar">
+    <a class="zhang_admin-logo" href="./zhang_admin_index.html">
+      <span class="zhang_admin-logo-icon"><i class="zhang_icon icon-shujuku"></i></span>
+      <span class="zhang_admin-logo-text">经典桌游<em>ADMIN CONSOLE</em></span>
+    </a>
+    <nav class="zhang_admin-nav" aria-label="管理端导航">
+      <a href="./zhang_admin_index.html" data-zhang-admin-nav="index"><span class="zhang_admin-nav-ico">▦</span>仪表盘</a>
+      <a href="./zhang_admin_boardgame.html" data-zhang-admin-nav="boardgame"><span class="zhang_admin-nav-ico">♟</span>桌游管理</a>
+      <a href="./zhang_admin_category.html" data-zhang-admin-nav="category"><span class="zhang_admin-nav-ico">▤</span>分类管理</a>
+      <a href="./zhang_admin_user.html" data-zhang-admin-nav="user"><span class="zhang_admin-nav-ico">◉</span>用户管理</a>
+    </nav>
+    <div class="zhang_admin-sidebar-foot">
+      <a class="zhang_admin-back" href="./index.html">← 返回前台首页</a>
+      <p>张梓轩 · 24001010311</p>
+    </div>
+  </aside>
+
+  <div class="zhang_admin-shell">
+    <header class="zhang_admin-topbar">
+      <div>
+        <h1>后台仪表盘</h1>
+        <p>桌游站点内容概览与数据分布</p>
+      </div>
+      <div class="zhang_admin-topbar-user">
+        <span class="zhang_admin-avatar" id="zhangAdminAvatar">管</span>
+        <div class="zhang_admin-user-meta">
+          <strong id="zhangAdminUserName">管理员</strong>
+          <span id="zhangAdminUserAccount">@admin</span>
+        </div>
+        <button class="zhang_btn zhang_btn-sm zhang_btn-ghost" type="button" id="zhangAdminLogout">退出登录</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin-main">
+      <section class="zhang_admin-stats" aria-label="站点统计">
+        <article class="zhang_admin-stat">
+          <span class="zhang_admin-stat-label">桌游总数</span>
+          <strong class="zhang_admin-stat-value" id="zhangAdminStatGames">--</strong>
+          <span class="zhang_admin-stat-hint">全部收录桌游</span>
+        </article>
+        <article class="zhang_admin-stat">
+          <span class="zhang_admin-stat-label">用户总数</span>
+          <strong class="zhang_admin-stat-value" id="zhangAdminStatUsers">--</strong>
+          <span class="zhang_admin-stat-hint">注册玩家账号</span>
+        </article>
+        <article class="zhang_admin-stat">
+          <span class="zhang_admin-stat-label">评论总数</span>
+          <strong class="zhang_admin-stat-value" id="zhangAdminStatComments">--</strong>
+          <span class="zhang_admin-stat-hint">玩家发表的评论</span>
+        </article>
+        <article class="zhang_admin-stat">
+          <span class="zhang_admin-stat-label">收藏总数</span>
+          <strong class="zhang_admin-stat-value" id="zhangAdminStatFavorites">--</strong>
+          <span class="zhang_admin-stat-hint">全站收藏记录</span>
+        </article>
+      </section>
+
+      <div class="zhang_admin-grid-2">
+        <section class="zhang_admin-panel">
+          <div class="zhang_admin-panel-head">
+            <h2>流派分布</h2>
+            <span>中国 / 世界</span>
+          </div>
+          <div class="zhang_admin-chart" id="zhangAdminRegionChart"></div>
+        </section>
+        <section class="zhang_admin-panel">
+          <div class="zhang_admin-panel-head">
+            <h2>难度分布</h2>
+            <span>低 / 中等 / 高</span>
+          </div>
+          <div class="zhang_admin-chart" id="zhangAdminDifficultyChart"></div>
+        </section>
+      </div>
+
+      <section class="zhang_admin-panel">
+        <div class="zhang_admin-panel-head">
+          <h2>最近桌游</h2>
+          <a href="./zhang_admin_boardgame.html">前往桌游管理 →</a>
+        </div>
+        <div class="zhang_admin-table-wrap">
+          <table class="zhang_admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>封面</th>
+                <th>名称</th>
+                <th>分类</th>
+                <th>流派</th>
+                <th>浏览量</th>
+              </tr>
+            </thead>
+            <tbody id="zhangAdminRecentGames"></tbody>
+          </table>
+        </div>
+        <p class="zhang_state" id="zhangAdminRecentState" hidden>正在加载最近桌游…</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_admin_common.js"></script>
+  <script src="./js/echarts.min.js"></script>
+  <script src="./js/zhang_admin_index.js"></script>
+</body>
+</html>

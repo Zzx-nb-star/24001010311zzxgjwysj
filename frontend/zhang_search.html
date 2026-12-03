@@ -1,0 +1,131 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  搜索页：大搜索框 + 热门搜索词 + 搜索历史 + 前端加权排序结果
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索桌游 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./css/zhang_main.css" />
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+</head>
+<body data-zhang-page="search">
+  <canvas id="zhang_bgCanvas" class="zhang_bg-canvas"></canvas>
+  <div class="zhang_glow zhang_glow-left"></div>
+  <div class="zhang_glow zhang_glow-right"></div>
+
+  <header class="zhang_site-nav" id="zhangSiteNav">
+    <div class="zhang_nav-inner">
+      <a class="zhang_nav-logo" href="./index.html">
+        <span class="zhang_nav-logo-icon"><i class="zhang_icon icon-zhuoyou"></i></span>
+        <span class="zhang_nav-logo-text">经典桌游<em>CLASSIC BOARD</em></span>
+      </a>
+      <nav class="zhang_nav-menu" aria-label="主导航">
+        <a href="./index.html" data-zhang-nav="index">首页</a>
+        <a href="./zhang_games.html" data-zhang-nav="games">桌游图鉴</a>
+        <a href="./zhang_search.html" data-zhang-nav="search">搜索</a>
+        <a href="./zhang_about.html" data-zhang-nav="about">关于</a>
+        <a href="./zhang_profile.html" data-zhang-nav="profile">我的</a>
+        <a class="zhang_nav-admin" href="http://localhost:9311/zhang_admin_index.html">管理端</a>
+      </nav>
+      <div class="zhang_nav-auth" id="zhangNavAuth"></div>
+    </div>
+  </header>
+
+  <main class="zhang_site-main">
+    <section class="zhang_search-hero">
+      <span class="zhang_section-kicker">SEARCH BOARD GAMES</span>
+      <h1 class="zhang_title">搜一款桌游</h1>
+      <p class="zhang_page-desc" style="margin-left:auto;margin-right:auto;text-align:center">
+        支持按名称、英文名、简介、规则与历史内容加权检索，命中名称的结果会优先展示。
+      </p>
+
+      <form class="zhang_search-box" id="zhangSearchForm">
+        <label class="zhang_field" style="flex:1;text-align:left">
+          <span class="zhang_field-label" style="display:none">搜索关键词</span>
+          <input class="zhang_input" id="zhangSearchInput" type="search" placeholder="输入桌游名称、玩法或关键词，如：象棋、推理、卡牌" autocomplete="off" />
+        </label>
+        <button class="zhang_btn zhang_btn-primary" type="submit"><i class="zhang_icon icon-qipan"></i>搜索</button>
+      </form>
+
+      <div class="zhang_chips" id="zhangHotWords" aria-label="热门搜索"></div>
+
+      <div class="zhang_search-history" id="zhangSearchHistoryBox" hidden>
+        <div class="zhang_search-history-head">
+          <span>搜索历史</span>
+          <button class="zhang_search-history-clear" type="button" id="zhangSearchHistoryClear">清空历史</button>
+        </div>
+        <div class="zhang_chips" id="zhangSearchHistory"></div>
+      </div>
+    </section>
+
+    <section aria-label="搜索结果">
+      <div class="zhang_search-result-head" id="zhangSearchResultHead" hidden>
+        <div class="zhang_search-result-title">「<em id="zhangSearchKeyword"></em>」的搜索结果</div>
+        <span class="zhang_search-result-count" id="zhangSearchResultCount"></span>
+      </div>
+
+      <p class="zhang_state" id="zhangSearchState" hidden></p>
+      <div class="zhang_game-grid" id="zhangSearchGrid"></div>
+    </section>
+
+    <section class="zhang_search-recommend" id="zhangSearchRecommend" hidden>
+      <div class="zhang_section-head">
+        <div>
+          <span class="zhang_section-kicker">RECOMMENDED</span>
+          <h2 class="zhang_section-title">也许你会喜欢</h2>
+        </div>
+        <span class="zhang_section-line"></span>
+        <span class="zhang_section-extra"><a href="./zhang_games.html">查看全部桌游 →</a></span>
+      </div>
+      <div class="zhang_game-grid" id="zhangSearchRecommendGrid"></div>
+    </section>
+  </main>
+
+  <footer class="zhang_site-footer">
+    <div class="zhang_footer-grid">
+      <div class="zhang_footer-brand">
+        <div class="zhang_footer-brand-name"><i class="zhang_icon icon-zhuoyou"></i>经典桌游介绍</div>
+        <p class="zhang_footer-brand-desc">
+          以原生 Web 技术搭建的经典桌游介绍站点，聚合八款中外桌游的玩法规则、历史渊源与站点数据。
+        </p>
+        <p class="zhang_footer-brand-meta">张梓轩 · 24001010311 · 项目类别：模仿 · 端口 9311</p>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>站点地图</h4>
+        <a href="./index.html">首页</a>
+        <a href="./zhang_games.html">桌游图鉴</a>
+        <a href="./zhang_games_detail.html?id=1">桌游详情</a>
+        <a href="./zhang_search.html">搜索</a>
+        <a href="./zhang_about.html">关于</a>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>用户中心</h4>
+        <a href="./zhang_login.html">登录</a>
+        <a href="./zhang_register.html">注册</a>
+        <a href="./zhang_profile.html">个人中心</a>
+      </div>
+      <div class="zhang_footer-col">
+        <h4>后台管理</h4>
+        <a href="./zhang_admin_login.html">管理登录</a>
+        <a href="./zhang_admin_index.html">后台首页</a>
+        <a href="./zhang_admin_boardgame.html">桌游管理</a>
+        <a href="./zhang_admin_category.html">分类管理</a>
+        <a href="./zhang_admin_user.html">用户管理</a>
+      </div>
+    </div>
+    <div class="zhang_footer-bottom">
+      © 2026 张梓轩 · 24001010311 · 经典桌游介绍 · 课程项目（模仿） · 所有接口以 /api/ 为前缀
+    </div>
+  </footer>
+
+  <script src="./js/zhang_main.js"></script>
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_auth.js"></script>
+  <script src="./js/zhang_search.js"></script>
+  <script src="./js/zhang_ai.js"></script>
+</body>
+</html>

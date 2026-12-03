@@ -1,0 +1,175 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  后台桌游管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桌游管理 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_admin.css" />
+</head>
+<body class="zhang_admin-body" data-zhang-admin-page="boardgame">
+  <aside class="zhang_admin-sidebar">
+    <a class="zhang_admin-logo" href="./zhang_admin_index.html">
+      <span class="zhang_admin-logo-icon"><i class="zhang_icon icon-shujuku"></i></span>
+      <span class="zhang_admin-logo-text">经典桌游<em>ADMIN CONSOLE</em></span>
+    </a>
+    <nav class="zhang_admin-nav" aria-label="管理端导航">
+      <a href="./zhang_admin_index.html" data-zhang-admin-nav="index"><span class="zhang_admin-nav-ico">▦</span>仪表盘</a>
+      <a href="./zhang_admin_boardgame.html" data-zhang-admin-nav="boardgame"><span class="zhang_admin-nav-ico">♟</span>桌游管理</a>
+      <a href="./zhang_admin_category.html" data-zhang-admin-nav="category"><span class="zhang_admin-nav-ico">▤</span>分类管理</a>
+      <a href="./zhang_admin_user.html" data-zhang-admin-nav="user"><span class="zhang_admin-nav-ico">◉</span>用户管理</a>
+    </nav>
+    <div class="zhang_admin-sidebar-foot">
+      <a class="zhang_admin-back" href="./index.html">← 返回前台首页</a>
+      <p>张梓轩 · 24001010311</p>
+    </div>
+  </aside>
+
+  <div class="zhang_admin-shell">
+    <header class="zhang_admin-topbar">
+      <div>
+        <h1>桌游管理</h1>
+        <p>维护桌游名称、分类、玩法规则与封面</p>
+      </div>
+      <div class="zhang_admin-topbar-user">
+        <span class="zhang_admin-avatar" id="zhangAdminAvatar">管</span>
+        <div class="zhang_admin-user-meta">
+          <strong id="zhangAdminUserName">管理员</strong>
+          <span id="zhangAdminUserAccount">@admin</span>
+        </div>
+        <button class="zhang_btn zhang_btn-sm zhang_btn-ghost" type="button" id="zhangAdminLogout">退出登录</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin-main">
+      <section class="zhang_admin-panel">
+        <div class="zhang_admin-toolbar">
+          <form class="zhang_admin-search" id="zhangAdminGameSearchForm">
+            <input class="zhang_input" id="zhangAdminGameKeyword" type="text" placeholder="搜索桌游名称 / 英文名 / 简介" autocomplete="off" />
+            <button class="zhang_btn zhang_btn-primary zhang_btn-sm" type="submit">搜索</button>
+            <button class="zhang_btn zhang_btn-ghost zhang_btn-sm" type="button" id="zhangAdminGameReset">重置</button>
+          </form>
+          <button class="zhang_btn zhang_btn-primary zhang_btn-sm" type="button" id="zhangAdminGameAdd">+ 新增桌游</button>
+        </div>
+
+        <p class="zhang_admin-table-hint" id="zhangAdminGameCount">共 <em>--</em> 条桌游</p>
+
+        <div class="zhang_admin-table-wrap">
+          <table class="zhang_admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>封面</th>
+                <th>名称</th>
+                <th>分类</th>
+                <th>流派</th>
+                <th>人数</th>
+                <th>时长</th>
+                <th>难度</th>
+                <th>浏览量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangAdminGameTable"></tbody>
+          </table>
+        </div>
+
+        <p class="zhang_state" id="zhangAdminGameState" hidden>正在加载桌游列表…</p>
+        <div class="zhang_pager" id="zhangAdminGamePager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="zhang_admin-modal" id="zhangAdminGameModal" hidden>
+    <div class="zhang_admin-modal-mask" data-zhang-admin-close="game"></div>
+    <div class="zhang_admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="zhangAdminGameModalTitle">
+      <div class="zhang_admin-modal-head">
+        <h2 id="zhangAdminGameModalTitle">新增桌游</h2>
+        <button class="zhang_admin-modal-close" type="button" data-zhang-admin-close="game" aria-label="关闭">×</button>
+      </div>
+
+      <form class="zhang_admin-form-grid" id="zhangAdminGameForm" novalidate>
+        <input type="hidden" id="zhangAdminGameId" value="" />
+
+        <div class="zhang_field">
+          <label for="zhangAdminGameName">名称 *</label>
+          <input class="zhang_input" id="zhangAdminGameName" type="text" maxlength="60" placeholder="如 中国象棋" />
+        </div>
+        <div class="zhang_field">
+          <label for="zhangAdminGameEnName">英文名</label>
+          <input class="zhang_input" id="zhangAdminGameEnName" type="text" maxlength="80" placeholder="如 Xiangqi / Chinese Chess" />
+        </div>
+
+        <div class="zhang_field">
+          <label for="zhangAdminGameRegion">流派 *</label>
+          <select class="zhang_select" id="zhangAdminGameRegion">
+            <option value="中国">中国</option>
+            <option value="世界">世界</option>
+          </select>
+        </div>
+        <div class="zhang_field">
+          <label for="zhangAdminGamePlayers">人数 *</label>
+          <input class="zhang_input" id="zhangAdminGamePlayers" type="text" maxlength="30" placeholder="如 2 人 / 3-4 人" />
+        </div>
+
+        <div class="zhang_field">
+          <label for="zhangAdminGameDuration">时长 *</label>
+          <input class="zhang_input" id="zhangAdminGameDuration" type="text" maxlength="30" placeholder="如 15–60 分钟" />
+        </div>
+        <div class="zhang_field">
+          <label for="zhangAdminGameDifficulty">难度 *</label>
+          <select class="zhang_select" id="zhangAdminGameDifficulty">
+            <option value="低">低</option>
+            <option value="中等">中等</option>
+            <option value="高">高</option>
+          </select>
+        </div>
+
+        <div class="zhang_field">
+          <label for="zhangAdminGameYear">诞生年代</label>
+          <input class="zhang_input" id="zhangAdminGameYear" type="text" maxlength="40" placeholder="如 唐宋时期定型" />
+        </div>
+        <div class="zhang_field">
+          <label for="zhangAdminGameCategory">玩法分类 *</label>
+          <select class="zhang_select" id="zhangAdminGameCategory"></select>
+        </div>
+
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminGameCover">封面</label>
+          <select class="zhang_select" id="zhangAdminGameCover"></select>
+        </div>
+
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminGameSummary">一句话简介 *</label>
+          <textarea class="zhang_textarea" id="zhangAdminGameSummary" rows="2" maxlength="255" placeholder="用一句话介绍这款桌游"></textarea>
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminGameRules">玩法规则 *</label>
+          <textarea class="zhang_textarea" id="zhangAdminGameRules" rows="4" placeholder="介绍棋盘、棋子、回合流程与胜负判定"></textarea>
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminGameHistory">历史与趣闻 *</label>
+          <textarea class="zhang_textarea" id="zhangAdminGameHistory" rows="3" placeholder="介绍起源、演变与有趣的故事"></textarea>
+        </div>
+
+        <p class="zhang_admin-form-error zhang_admin-span-2" id="zhangAdminGameFormError" role="alert"></p>
+
+        <div class="zhang_admin-form-actions zhang_admin-span-2">
+          <button class="zhang_btn zhang_btn-ghost" type="button" data-zhang-admin-close="game">取消</button>
+          <button class="zhang_btn zhang_btn-primary" id="zhangAdminGameSubmit" type="submit">保存桌游</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_admin_common.js"></script>
+  <script src="./js/zhang_admin_boardgame.js"></script>
+</body>
+</html>

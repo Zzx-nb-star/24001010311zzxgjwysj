@@ -1,0 +1,630 @@
+/*
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  用户体系页面样式：登录 / 注册 / 个人中心（收藏、我的评论、后台入口）
+*/
+
+/* ========== 登录 / 注册 ========== */
+.zhang_auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  gap: 26px;
+  align-items: stretch;
+  padding: 10px 0 24px;
+  min-height: 530px;
+}
+
+.zhang_auth-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 46px 44px;
+  border: 1px solid var(--zhang-border);
+  border-radius: 22px;
+  background: linear-gradient(140deg, rgba(32, 56, 110, 0.72), rgba(18, 26, 46, 0.62));
+  backdrop-filter: blur(14px);
+  box-shadow: var(--zhang-shadow);
+}
+
+.zhang_auth-aside::before,
+.zhang_auth-aside::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.zhang_auth-aside::before {
+  top: -110px;
+  right: -90px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(94, 168, 255, 0.35), transparent 68%);
+}
+
+.zhang_auth-aside::after {
+  bottom: -140px;
+  left: -110px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.28), transparent 68%);
+}
+
+.zhang_auth-aside > * {
+  position: relative;
+  z-index: 1;
+}
+
+.zhang_auth-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(94, 168, 255, 0.82);
+}
+
+.zhang_auth-title {
+  margin: 16px 0 14px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #ffffff 0%, #9ec6ff 48%, #c4b0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zhang_auth-desc {
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: #a8b8d6;
+}
+
+.zhang_auth-points {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.zhang_auth-points li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.2px;
+  line-height: 1.7;
+  color: #c3d6f7;
+}
+
+.zhang_auth-point-num {
+  display: grid;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  place-items: center;
+  border: 1px solid rgba(94, 168, 255, 0.4);
+  border-radius: 8px;
+  background: rgba(94, 168, 255, 0.12);
+  color: #9ec6ff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zhang_auth-aside-foot {
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: rgba(154, 168, 199, 0.62);
+}
+
+.zhang_auth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 36px 30px;
+  border: 1px solid var(--zhang-border);
+  border-radius: 22px;
+  background: rgba(13, 20, 38, 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--zhang-shadow);
+}
+
+.zhang_auth-card-head h2 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #e8eefc;
+}
+
+.zhang_auth-card-head p {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--zhang-text-dim);
+}
+
+.zhang_form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.zhang_auth-submit {
+  height: 46px;
+  margin-top: 6px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.zhang_form-error {
+  display: none;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 107, 129, 0.38);
+  border-radius: 10px;
+  background: rgba(255, 107, 129, 0.1);
+  color: #ffb3bf;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.zhang_form-error.zhang_is-show {
+  display: block;
+}
+
+.zhang_auth-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--zhang-text-dim);
+}
+
+.zhang_auth-foot a {
+  color: #8fb6ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zhang_auth-foot a:hover {
+  color: #ffffff;
+}
+
+.zhang_auth-divider {
+  opacity: 0.4;
+}
+
+.zhang_auth-hint {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(140, 170, 230, 0.24);
+  border-radius: 10px;
+  background: rgba(12, 19, 36, 0.5);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(154, 168, 199, 0.78);
+  text-align: center;
+}
+
+.zhang_auth-hint a {
+  color: #8fb6ff;
+  text-decoration: none;
+}
+
+/* ========== 个人中心布局 ========== */
+.zhang_profile-layout {
+  display: grid;
+  grid-template-columns: 304px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 8px 0 24px;
+}
+
+.zhang_profile-side {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zhang_profile-card {
+  text-align: center;
+}
+
+.zhang_profile-avatar {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5ea8ff, #a78bfa);
+  box-shadow: 0 0 0 4px rgba(94, 168, 255, 0.12), 0 16px 34px -16px rgba(94, 168, 255, 0.85);
+  color: #08101f;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.zhang_profile-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.zhang_profile-username {
+  margin-top: 4px;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: #9aa8c7;
+}
+
+.zhang_profile-role {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 2px 10px;
+  border: 1px solid rgba(94, 168, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(94, 168, 255, 0.12);
+  color: #a9c8ff;
+  font-size: 11px;
+}
+
+.zhang_profile-role.zhang_is-admin {
+  border-color: rgba(167, 139, 250, 0.42);
+  background: rgba(167, 139, 250, 0.16);
+  color: #d9c9ff;
+}
+
+.zhang_profile-bio {
+  min-height: 22px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a8b8d6;
+}
+
+.zhang_profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(140, 170, 230, 0.1);
+  list-style: none;
+  text-align: left;
+  font-size: 12px;
+  color: #8fa1c4;
+}
+
+.zhang_profile-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.zhang_profile-meta span {
+  color: #c3d6f7;
+}
+
+.zhang_profile-card .zhang_btn {
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* 后台管理入口卡片 */
+.zhang_profile-admin {
+  padding: 20px 20px 18px;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  border-radius: 18px;
+  background: linear-gradient(140deg, rgba(94, 168, 255, 0.16), rgba(167, 139, 250, 0.16));
+  backdrop-filter: blur(12px);
+}
+
+.zhang_profile-admin .zhang_section-kicker {
+  margin-bottom: 6px;
+}
+
+.zhang_profile-admin h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #e8eefc;
+}
+
+.zhang_profile-admin p {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(196, 210, 238, 0.78);
+}
+
+.zhang_profile-admin code {
+  display: block;
+  margin: 10px 0 14px;
+  padding: 9px 11px;
+  border: 1px solid rgba(140, 170, 230, 0.22);
+  border-radius: 9px;
+  background: rgba(5, 9, 19, 0.62);
+  color: #bcd4ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  word-break: break-all;
+  user-select: all;
+}
+
+.zhang_profile-admin .zhang_btn {
+  width: 100%;
+}
+
+.zhang_profile-admin-link {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #a9c8ff;
+  text-decoration: none;
+}
+
+.zhang_profile-admin-link:hover {
+  color: #ffffff;
+}
+
+/* ========== 个人中心主区域 ========== */
+.zhang_profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.zhang_profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zhang_profile-form .zhang_textarea {
+  min-height: 96px;
+}
+
+.zhang_profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.zhang_profile-counter {
+  font-size: 11.5px;
+  color: rgba(154, 168, 199, 0.7);
+}
+
+.zhang_profile-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.zhang_profile-panel-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #cfe0ff;
+}
+
+.zhang_profile-panel-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhang-accent), var(--zhang-accent-2));
+}
+
+.zhang_profile-panel-head span {
+  font-size: 12px;
+  color: var(--zhang-text-dim);
+}
+
+/* ========== 收藏卡片 ========== */
+.zhang_fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zhang_fav-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--zhang-border);
+  border-radius: 16px;
+  background: rgba(14, 21, 40, 0.64);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.zhang_fav-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 168, 255, 0.45);
+  box-shadow: 0 20px 38px -22px rgba(47, 107, 255, 0.85);
+}
+
+.zhang_fav-cover {
+  display: block;
+  height: 112px;
+  overflow: hidden;
+  background: #0c1324;
+}
+
+.zhang_fav-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.zhang_fav-card:hover .zhang_fav-cover img {
+  transform: scale(1.06);
+}
+
+.zhang_fav-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+.zhang_fav-name {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zhang_fav-name:hover {
+  color: #9ec6ff;
+}
+
+.zhang_fav-sub {
+  overflow: hidden;
+  font-size: 11px;
+  color: #8fa1c4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zhang_fav-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  list-style: none;
+}
+
+.zhang_fav-meta li {
+  padding: 2px 7px;
+  border: 1px solid rgba(140, 170, 230, 0.15);
+  border-radius: 6px;
+  background: rgba(10, 16, 32, 0.55);
+  font-size: 10.5px;
+  color: #c3d6f7;
+}
+
+.zhang_fav-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.zhang_fav-views {
+  font-size: 10.5px;
+  color: #8fa1c4;
+}
+
+.zhang_fav-foot .zhang_btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+/* ========== 我的评论 ========== */
+.zhang_mycomment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.zhang_mycomment-item {
+  padding: 14px 16px;
+  border: 1px solid rgba(140, 170, 230, 0.14);
+  border-radius: 12px;
+  background: rgba(9, 14, 28, 0.5);
+}
+
+.zhang_mycomment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.zhang_mycomment-head a {
+  color: #8fb6ff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.zhang_mycomment-head a:hover {
+  color: #ffffff;
+}
+
+.zhang_mycomment-head span {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #8fa1c4;
+}
+
+.zhang_mycomment-item p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c3d6f7;
+  word-break: break-word;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1180px) {
+  .zhang_auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.95fr);
+  }
+
+  .zhang_auth-aside {
+    padding: 36px 32px;
+  }
+
+  .zhang_fav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .zhang_auth-layout,
+  .zhang_profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_profile-side {
+    position: static;
+  }
+
+  .zhang_fav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

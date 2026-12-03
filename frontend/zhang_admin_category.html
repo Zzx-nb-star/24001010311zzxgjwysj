@@ -1,0 +1,127 @@
+<!--
+  姓名：张梓轩 | 学号：24001010311 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  后台分类管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分类管理 · 经典桌游介绍</title>
+  <link rel="stylesheet" href="./fonts/iconfont.css?v=202611301642" />
+  <link rel="stylesheet" href="./css/zhang_common.css" />
+  <link rel="stylesheet" href="./css/zhang_admin.css" />
+</head>
+<body class="zhang_admin-body" data-zhang-admin-page="category">
+  <aside class="zhang_admin-sidebar">
+    <a class="zhang_admin-logo" href="./zhang_admin_index.html">
+      <span class="zhang_admin-logo-icon"><i class="zhang_icon icon-shujuku"></i></span>
+      <span class="zhang_admin-logo-text">经典桌游<em>ADMIN CONSOLE</em></span>
+    </a>
+    <nav class="zhang_admin-nav" aria-label="管理端导航">
+      <a href="./zhang_admin_index.html" data-zhang-admin-nav="index"><span class="zhang_admin-nav-ico">▦</span>仪表盘</a>
+      <a href="./zhang_admin_boardgame.html" data-zhang-admin-nav="boardgame"><span class="zhang_admin-nav-ico">♟</span>桌游管理</a>
+      <a href="./zhang_admin_category.html" data-zhang-admin-nav="category"><span class="zhang_admin-nav-ico">▤</span>分类管理</a>
+      <a href="./zhang_admin_user.html" data-zhang-admin-nav="user"><span class="zhang_admin-nav-ico">◉</span>用户管理</a>
+    </nav>
+    <div class="zhang_admin-sidebar-foot">
+      <a class="zhang_admin-back" href="./index.html">← 返回前台首页</a>
+      <p>张梓轩 · 24001010311</p>
+    </div>
+  </aside>
+
+  <div class="zhang_admin-shell">
+    <header class="zhang_admin-topbar">
+      <div>
+        <h1>分类管理</h1>
+        <p>维护玩法分类名称、描述与前台排序</p>
+      </div>
+      <div class="zhang_admin-topbar-user">
+        <span class="zhang_admin-avatar" id="zhangAdminAvatar">管</span>
+        <div class="zhang_admin-user-meta">
+          <strong id="zhangAdminUserName">管理员</strong>
+          <span id="zhangAdminUserAccount">@admin</span>
+        </div>
+        <button class="zhang_btn zhang_btn-sm zhang_btn-ghost" type="button" id="zhangAdminLogout">退出登录</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin-main">
+      <section class="zhang_admin-panel">
+        <div class="zhang_admin-toolbar">
+          <form class="zhang_admin-search" id="zhangAdminCategorySearchForm">
+            <input class="zhang_input" id="zhangAdminCategoryKeyword" type="text" placeholder="搜索分类名称 / 英文名" autocomplete="off" />
+            <button class="zhang_btn zhang_btn-primary zhang_btn-sm" type="submit">搜索</button>
+            <button class="zhang_btn zhang_btn-ghost zhang_btn-sm" type="button" id="zhangAdminCategoryReset">重置</button>
+          </form>
+          <button class="zhang_btn zhang_btn-primary zhang_btn-sm" type="button" id="zhangAdminCategoryAdd">+ 新增分类</button>
+        </div>
+
+        <p class="zhang_admin-table-hint" id="zhangAdminCategoryCount">共 <em>--</em> 个分类</p>
+
+        <div class="zhang_admin-table-wrap">
+          <table class="zhang_admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>英文名</th>
+                <th>描述</th>
+                <th>排序</th>
+                <th>桌游数量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhangAdminCategoryTable"></tbody>
+          </table>
+        </div>
+
+        <p class="zhang_state" id="zhangAdminCategoryState" hidden>正在加载分类列表…</p>
+        <div class="zhang_pager" id="zhangAdminCategoryPager"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增 / 编辑分类弹窗 -->
+  <div class="zhang_admin-modal" id="zhangAdminCategoryModal" hidden>
+    <div class="zhang_admin-modal-mask" data-zhang-admin-close="category"></div>
+    <div class="zhang_admin-modal-card zhang_admin-modal-card--sm" role="dialog" aria-modal="true" aria-labelledby="zhangAdminCategoryModalTitle">
+      <div class="zhang_admin-modal-head">
+        <h2 id="zhangAdminCategoryModalTitle">新增分类</h2>
+        <button class="zhang_admin-modal-close" type="button" data-zhang-admin-close="category" aria-label="关闭">×</button>
+      </div>
+
+      <form class="zhang_admin-form-grid" id="zhangAdminCategoryForm" novalidate>
+        <input type="hidden" id="zhangAdminCategoryId" value="" />
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminCategoryName">分类名称 *</label>
+          <input class="zhang_input" id="zhangAdminCategoryName" type="text" maxlength="30" placeholder="如 棋类对弈" />
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminCategoryEnName">英文名</label>
+          <input class="zhang_input" id="zhangAdminCategoryEnName" type="text" maxlength="60" placeholder="如 Category of Chess" />
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminCategoryDesc">分类描述</label>
+          <textarea class="zhang_textarea" id="zhangAdminCategoryDesc" rows="3" maxlength="255" placeholder="简要描述该分类包含的桌游类型"></textarea>
+        </div>
+        <div class="zhang_field zhang_admin-span-2">
+          <label for="zhangAdminCategorySort">排序值</label>
+          <input class="zhang_input" id="zhangAdminCategorySort" type="number" min="0" step="1" value="0" placeholder="数字越小越靠前" />
+        </div>
+
+        <p class="zhang_admin-form-error zhang_admin-span-2" id="zhangAdminCategoryFormError" role="alert"></p>
+
+        <div class="zhang_admin-form-actions zhang_admin-span-2">
+          <button class="zhang_btn zhang_btn-ghost" type="button" data-zhang-admin-close="category">取消</button>
+          <button class="zhang_btn zhang_btn-primary" id="zhangAdminCategorySubmit" type="submit">保存分类</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/zhang_common.js"></script>
+  <script src="./js/zhang_admin_common.js"></script>
+  <script src="./js/zhang_admin_category.js"></script>
+</body>
+</html>
