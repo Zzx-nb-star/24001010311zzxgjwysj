@@ -28,6 +28,14 @@ zhang_app.use((zhang_req, zhang_res) => {
   zhang_res.status(404).json({ code: 404, msg: '接口不存在', data: null });
 });
 
+// 统一错误处理：请求体解析失败等统一返回 JSON
+zhang_app.use((zhang_err, zhang_req, zhang_res, zhang_next) => {
+  console.error('[zhang] 请求处理失败：', zhang_err.message);
+  const zhang_status = zhang_err.status === 400 || zhang_err.statusCode === 400 ? 400 : 500;
+  const zhang_msg = zhang_status === 400 ? '请求参数格式错误' : '服务器内部错误';
+  zhang_res.status(zhang_status).json({ code: zhang_status, msg: zhang_msg, data: null });
+});
+
 zhang_app.listen(zhang_port, () => {
   console.log(`[zhang] 服务已启动：http://localhost:${zhang_port}`);
 });
