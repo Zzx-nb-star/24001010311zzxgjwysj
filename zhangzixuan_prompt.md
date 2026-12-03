@@ -9,3 +9,7 @@
 | 2026-11-30 16:22 | DeepSeek-V4.1-Flash | 链接数据库怎么显示错误（处理：database.html 默认密码改为 root，与本机 MySQL 实际密码一致） |
 | 2026-11-30 16:38 | DeepSeek-V4.1-Flash | 在iconfont目录选择图标并下载到frontend目录下的fonts目录（处理：登录 iconfont.cn 后新建项目 5257189，选入 10 个图标并下载至 frontend/fonts） |
 | 2026-11-30 16:42 | DeepSeek-V4.1-Flash | 好的，执行吧（处理：继续向 iconfont 项目 5257189 追加时钟/棋盘/棋盘格图标，重新下载覆盖 frontend/fonts，共 13 个图标） |
+| 2026-12-03 16:23 | DeepSeek-V4.1-Flash | 在iconfont目录选择图标并下载到frontend目录下的fonts目录，寻找合适的图片并下载到frontend目录的images目录下，注意图片不要带汉字，尽量有意义（处理：fonts 目录已存在 iconfont.cn 项目 5257189 的 13 个图标并校验格式有效；为 8 款桌游与首页生成 9 张配图存入 frontend/images，并统一裁剪底部区域去除“AI生成”水印） |
+| 2026-12-03 16:49 | DeepSeek-V4.1-Flash | 实现 Node.js + Express 后端：鉴权（注册/登录/me，MD5+JWT）、公开分类与桌游列表/详情/相关推荐/评论、收藏、管理端统计与桌游/分类/用户 CRUD、AI 桌游小助手（SiliconFlow）；统一 /api 前缀与 {code,msg,data} 响应，401/403/400/404/409/500 错误码，端口 9311，全部跨域；middlewares/models/controllers/routes 分层，追加接口文档并重启 9311 完成自测（处理：新增 zhang_auth 中间件、用户/分类/评论/收藏模型与各控制器，重构桌游模型与路由，.env 追加 JWT/AI 配置，安装 jsonwebtoken，zhang_interface.md 追加全部接口记录） |
+| 2026-12-03 16:35 | DeepSeek-V4.1-Flash | /spec 完成项目的规划，项目是PC端，项目名称 经典桌游介绍网页，管理端首页地址加在我的页面中（处理：输出 spec.md/tasks.md/checklist.md，规划 8 个前台页面、5 个管理端页面、5 张数据表与 AI 助手，管理端首页固定为 http://localhost:9311/zhang_admin_index.html 并加入「我的」页面与首页导航） |
+| 2026-12-03 17:05 | DeepSeek-V4.1-Flash | 按已批准的 spec 与 tasks.md 完成全部开发（处理：扩展 MySQL 5 张表与种子数据；完成后端鉴权/分类/桌游/评论/收藏/管理端 CRUD/统计/AI 接口；重写首页与列表、详情、搜索、关于页面；新增登录、注册、个人中心与 5 个管理端页面；本地化 ECharts；统一 GBK 编码 start.bat 并更新 readme） |
