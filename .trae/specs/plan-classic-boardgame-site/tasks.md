@@ -45,20 +45,20 @@
   - [x] SubTask 9.1: `zhang_search.html`：热词、历史（localStorage）、结果列表、加权排序
   - [x] SubTask 9.2: `zhang_about.html`：项目信息、作者信息、技术栈与数据说明
 
-- [ ] Task 10: 登录、注册与个人中心
-  - [ ] SubTask 10.1: `zhang_login.html` / `zhang_register.html` 表单校验与接口对接
-  - [ ] SubTask 10.2: `zhang_profile.html` 用户信息、我的收藏、我的评论
-  - [ ] SubTask 10.3: 在「我的」页面显著位置加入管理端首页地址入口
+- [x] Task 10: 登录、注册与个人中心
+  - [x] SubTask 10.1: `zhang_login.html` / `zhang_register.html` 表单校验与接口对接
+  - [x] SubTask 10.2: `zhang_profile.html` 用户信息、我的收藏、我的评论
+  - [x] SubTask 10.3: 在「我的」页面显著位置加入管理端首页地址入口
 
-- [ ] Task 11: 管理端页面
-  - [ ] SubTask 11.1: `zhang_admin_login.html` 与登录态守卫
-  - [ ] SubTask 11.2: `zhang_admin_index.html` 统计卡片 + 饼图 + 柱状图（ECharts）
-  - [ ] SubTask 11.3: `zhang_admin_boardgame.html` / `zhang_admin_category.html` / `zhang_admin_user.html` 三套 CRUD（搜索、分页、弹窗表单、二次确认）
+- [x] Task 11: 管理端页面
+  - [x] SubTask 11.1: `zhang_admin_login.html` 与登录态守卫
+  - [x] SubTask 11.2: `zhang_admin_index.html` 统计卡片 + 饼图 + 柱状图（ECharts）
+  - [x] SubTask 11.3: `zhang_admin_boardgame.html` / `zhang_admin_category.html` / `zhang_admin_user.html` 三套 CRUD（搜索、分页、弹窗表单、二次确认）
 
-- [ ] Task 12: 文档、记录与联调
-  - [ ] SubTask 12.1: 补写 `readme.md`、`start.bat` 校验、`.gitignore`
-  - [ ] SubTask 12.2: `zhangzixuan_prompt.md` 补足 ≥ 10 条记录
-  - [ ] SubTask 12.3: 启动服务，逐页验证接口与控制台输出，git 分阶段提交（≥ 3 次）
+- [x] Task 12: 文档、记录与联调
+  - [x] SubTask 12.1: 补写 `readme.md`、`start.bat` 校验、`.gitignore`
+  - [x] SubTask 12.2: `zhangzixuan_prompt.md` 补足 ≥ 10 条记录
+  - [x] SubTask 12.3: 启动服务，逐页验证接口与控制台输出，git 分阶段提交（≥ 3 次）
 
 # Task Dependencies
 - Task 2 依赖 Task 1
