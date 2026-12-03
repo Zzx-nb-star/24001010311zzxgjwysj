@@ -76,3 +76,182 @@ VALUES
  '游戏分为夜晚与白天。夜晚狼人共同选择击杀目标，预言家查验身份，女巫决定是否用药；白天全体发言并投票放逐可疑玩家。好人阵营放逐全部狼人获胜，狼人阵营消灭全部好人获胜。',
  '1986 年由莫斯科大学心理学教师 Dmitry Davidoff 设计为黑手党游戏，后衍生出狼人杀版本，并因综艺节目与线下桌游吧的流行而广为人知。');
 ```
+
+## 3. 创建分类表 zhang_category
+- 执行时间：2026-12-03 10:20
+```sql
+USE zhang_web_db;
+
+CREATE TABLE IF NOT EXISTS zhang_category (
+  zhang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  zhang_name VARCHAR(30) NOT NULL COMMENT '分类名称',
+  zhang_en_name VARCHAR(60) NOT NULL DEFAULT '' COMMENT '分类英文名',
+  zhang_desc VARCHAR(255) NOT NULL DEFAULT '' COMMENT '分类描述',
+  zhang_sort INT NOT NULL DEFAULT 0 COMMENT '排序值',
+  zhang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (zhang_id),
+  UNIQUE KEY uk_zhang_category_name (zhang_name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='桌游分类表';
+
+INSERT IGNORE INTO zhang_category
+  (zhang_id, zhang_name, zhang_en_name, zhang_desc, zhang_sort, zhang_created_at)
+VALUES
+(1, '棋类对弈', 'Category of Chess', '以棋盘为战场，讲究计算、布局与临场应变的传统对弈游戏。', 1, '2026-11-20 09:00:00'),
+(2, '纸牌游戏', 'Card Games', '以纸牌为道具，依靠牌型组合与出牌技巧展开的休闲游戏。', 2, '2026-11-20 09:00:00'),
+(3, '社交推理', 'Social Deduction', '通过发言、伪装与逻辑推理找出隐藏阵营的多人互动游戏。', 3, '2026-11-20 09:00:00'),
+(4, '交易经营', 'Trading & Building', '围绕买卖、投资与资源经营展开，体验财富积累与博弈的游戏。', 4, '2026-11-20 09:00:00'),
+(5, '亲子家庭', 'Family', '规则简单、节奏轻快，适合家长与孩子共同参与的欢乐游戏。', 5, '2026-11-20 09:00:00'),
+(6, '竞技赛事', 'Competitive', '具备成熟赛制与规则体系，常用于正式比赛与智力运动的项目。', 6, '2026-11-20 09:00:00'),
+(7, '骰子游戏', 'Dice Games', '以掷骰结果推动进程，兼具运气与策略的随机性游戏。', 7, '2026-11-20 09:00:00'),
+(8, '历史文化', 'History & Culture', '承载地域文化与历史记忆，具有深厚底蕴的经典桌面游戏。', 8, '2026-11-20 09:00:00');
+```
+
+## 4. 修改桌游表并回填
+- 执行时间：2026-12-03 10:22
+```sql
+USE zhang_web_db;
+
+-- 为旧版 zhang_boardgame 补齐新增字段与索引（可重复执行）
+DROP PROCEDURE IF EXISTS zhang_ensure_boardgame_columns;
+DELIMITER $$
+CREATE PROCEDURE zhang_ensure_boardgame_columns()
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'zhang_boardgame'
+                   AND COLUMN_NAME = 'zhang_category_id') THEN
+    ALTER TABLE zhang_boardgame
+      ADD COLUMN zhang_category_id INT UNSIGNED NULL COMMENT '分类ID（关联 zhang_category）' AFTER zhang_history;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'zhang_boardgame'
+                   AND COLUMN_NAME = 'zhang_cover') THEN
+    ALTER TABLE zhang_boardgame
+      ADD COLUMN zhang_cover VARCHAR(120) NOT NULL DEFAULT '' COMMENT '封面相对路径' AFTER zhang_category_id;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'zhang_boardgame'
+                   AND COLUMN_NAME = 'zhang_views') THEN
+    ALTER TABLE zhang_boardgame
+      ADD COLUMN zhang_views INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '浏览量' AFTER zhang_cover;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.STATISTICS
+                 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'zhang_boardgame'
+                   AND INDEX_NAME = 'zhang_idx_category') THEN
+    ALTER TABLE zhang_boardgame ADD INDEX zhang_idx_category (zhang_category_id);
+  END IF;
+END$$
+DELIMITER ;
+CALL zhang_ensure_boardgame_columns();
+DROP PROCEDURE zhang_ensure_boardgame_columns;
+
+-- 回填分类、封面与浏览量（按名称匹配，可重复执行）
+UPDATE zhang_boardgame SET zhang_category_id = 1, zhang_cover = 'images/zhang_game_xiangqi.jpg',  zhang_views = 1286 WHERE zhang_name = '中国象棋';
+UPDATE zhang_boardgame SET zhang_category_id = 1, zhang_cover = 'images/zhang_game_go.jpg',       zhang_views = 964  WHERE zhang_name = '围棋';
+UPDATE zhang_boardgame SET zhang_category_id = 5, zhang_cover = 'images/zhang_game_gomoku.jpg',   zhang_views = 1520 WHERE zhang_name = '五子棋';
+UPDATE zhang_boardgame SET zhang_category_id = 2, zhang_cover = 'images/zhang_game_mahjong.jpg',  zhang_views = 1103 WHERE zhang_name = '麻将';
+UPDATE zhang_boardgame SET zhang_category_id = 6, zhang_cover = 'images/zhang_game_chess.jpg',    zhang_views = 742  WHERE zhang_name = '国际象棋';
+UPDATE zhang_boardgame SET zhang_category_id = 2, zhang_cover = 'images/zhang_game_uno.jpg',      zhang_views = 1338 WHERE zhang_name = 'UNO';
+UPDATE zhang_boardgame SET zhang_category_id = 4, zhang_cover = 'images/zhang_game_monopoly.jpg', zhang_views = 895  WHERE zhang_name = '大富翁';
+UPDATE zhang_boardgame SET zhang_category_id = 3, zhang_cover = 'images/zhang_game_werewolf.jpg', zhang_views = 1210 WHERE zhang_name = '狼人杀';
+```
+
+## 5. 创建用户表并插入
+- 执行时间：2026-12-03 10:24
+```sql
+USE zhang_web_db;
+
+CREATE TABLE IF NOT EXISTS zhang_user (
+  zhang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  zhang_username VARCHAR(30) NOT NULL COMMENT '登录用户名',
+  zhang_password CHAR(32) NOT NULL COMMENT '密码（MD5）',
+  zhang_nickname VARCHAR(30) NOT NULL COMMENT '昵称',
+  zhang_avatar VARCHAR(120) NOT NULL DEFAULT '' COMMENT '头像相对路径',
+  zhang_bio VARCHAR(255) NOT NULL DEFAULT '' COMMENT '个人简介',
+  zhang_role ENUM('user','admin') NOT NULL DEFAULT 'user' COMMENT '角色',
+  zhang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (zhang_id),
+  UNIQUE KEY uk_zhang_user_username (zhang_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户表';
+
+INSERT IGNORE INTO zhang_user
+  (zhang_id, zhang_username, zhang_password, zhang_nickname, zhang_avatar, zhang_bio, zhang_role, zhang_created_at)
+VALUES
+(1, 'admin',        '0192023a7bbd73250516f069df18b500', '管理员',           '', '桌游站点的维护者，负责内容审核与分类整理。', 'admin', '2026-11-20 09:30:00'),
+(2, 'zhangzixuan',  'e10adc3949ba59abbe56e057f20f883e', '张梓轩',           '', '热爱中国象棋与围棋，喜欢研究棋谱和开局定式。', 'user',  '2026-11-21 10:15:00'),
+(3, 'laowang',      'e10adc3949ba59abbe56e057f20f883e', '老王',             '', '单位午休五子棋常胜将军，偶尔也玩玩纸牌。', 'user',  '2026-11-23 14:20:00'),
+(4, 'xiaoli',       'e10adc3949ba59abbe56e057f20f883e', '小李',             '', '两个孩子的爸爸，周末最爱陪家人玩大富翁。', 'user',  '2026-11-24 19:05:00'),
+(5, 'qiyou',        'e10adc3949ba59abbe56e057f20f883e', '棋友阿杰',         '', '国际象棋与围棋双修，常年混迹各类线上棋室。', 'user',  '2026-11-26 11:40:00'),
+(6, 'mahjongfan',   'e10adc3949ba59abbe56e057f20f883e', '麻将从入门到精通', '', '川麻爱好者，血战到底从不缺席。', 'user',  '2026-11-28 20:10:00'),
+(7, 'werewolfking', 'e10adc3949ba59abbe56e057f20f883e', '狼王',             '', '线下狼人杀资深玩家，擅长悍跳与带节奏。', 'user',  '2026-11-30 21:00:00'),
+(8, 'uno_master',   'e10adc3949ba59abbe56e057f20f883e', 'UNO 大师',         '', '聚会气氛担当，UNO 加四牌从不手软。', 'user',  '2026-12-02 16:25:00');
+```
+
+## 6. 创建评论表并插入
+- 执行时间：2026-12-03 10:26
+```sql
+USE zhang_web_db;
+
+CREATE TABLE IF NOT EXISTS zhang_comment (
+  zhang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  zhang_game_id INT UNSIGNED NOT NULL COMMENT '桌游ID',
+  zhang_user_id INT UNSIGNED NOT NULL COMMENT '用户ID',
+  zhang_content VARCHAR(500) NOT NULL COMMENT '评论内容',
+  zhang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+  PRIMARY KEY (zhang_id),
+  KEY zhang_idx_comment_game (zhang_game_id),
+  KEY zhang_idx_comment_user (zhang_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='桌游评论表';
+
+SET @zhang_comment_count = (SELECT COUNT(*) FROM zhang_comment);
+
+INSERT INTO zhang_comment
+  (zhang_game_id, zhang_user_id, zhang_content, zhang_created_at)
+SELECT t.zhang_game_id, t.zhang_user_id, t.zhang_content, t.zhang_created_at
+FROM (
+  SELECT 1 AS zhang_game_id, 2 AS zhang_user_id, '中局搏杀太刺激了，楚河汉界之间步步惊心，一着不慎就满盘皆输。' AS zhang_content, '2026-11-22 10:12:00' AS zhang_created_at
+  UNION ALL SELECT 2, 5, '围棋入门容易精通难，看高手对局真是一种享受，布局和官子都值得反复琢磨。', '2026-11-23 15:30:00'
+  UNION ALL SELECT 3, 3, '午休时间跟同事来几盘五子棋，节奏刚刚好，输赢都不耽误下午上班。', '2026-11-25 12:45:00'
+  UNION ALL SELECT 4, 6, '四川麻将血战到底，一局下来手心全是汗，自摸清一色那叫一个爽。', '2026-11-27 20:18:00'
+  UNION ALL SELECT 5, 5, '王车易位用好了真的能扭转局势，建议新手早点把它练熟。', '2026-11-28 21:06:00'
+  UNION ALL SELECT 6, 8, '最后一张牌忘了喊 UNO，被罚摸两张，直接从胜利边缘翻车。', '2026-11-30 19:52:00'
+  UNION ALL SELECT 7, 4, '小时候最爱的桌游，现在陪孩子玩又找回了童年，一家人能玩一下午。', '2026-12-01 14:08:00'
+  UNION ALL SELECT 8, 7, '当狼人悍跳预言家，全场都被我带节奏，最后好人阵营集体懵圈。', '2026-12-02 22:35:00'
+) AS t
+WHERE @zhang_comment_count = 0;
+```
+
+## 7. 创建收藏表并插入
+- 执行时间：2026-12-03 10:28
+```sql
+USE zhang_web_db;
+
+CREATE TABLE IF NOT EXISTS zhang_favorite (
+  zhang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  zhang_user_id INT UNSIGNED NOT NULL COMMENT '用户ID',
+  zhang_game_id INT UNSIGNED NOT NULL COMMENT '桌游ID',
+  zhang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (zhang_id),
+  UNIQUE KEY uk_zhang_favorite_user_game (zhang_user_id, zhang_game_id),
+  KEY zhang_idx_favorite_game (zhang_game_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='桌游收藏表';
+
+INSERT IGNORE INTO zhang_favorite
+  (zhang_id, zhang_user_id, zhang_game_id, zhang_created_at)
+VALUES
+(1, 2, 1, '2026-11-22 09:10:00'),
+(2, 3, 6, '2026-11-25 12:50:00'),
+(3, 4, 7, '2026-11-27 19:30:00'),
+(4, 5, 2, '2026-11-28 10:05:00'),
+(5, 6, 4, '2026-11-29 21:15:00'),
+(6, 7, 8, '2026-12-01 22:40:00'),
+(7, 8, 6, '2026-12-02 16:40:00'),
+(8, 1, 5, '2026-12-02 17:10:00');
+```
+
+> 补充说明：以上 3～7 节的 SQL 已整合进完整重建脚本 `sql/zhang_web_db.sql`，
+> 新机器直接导入该脚本即可一次性得到全部 5 张表与测试数据。`zhang_boardgame`
+> 的 8 条基础数据见第 2 节。
+
